@@ -3,3 +3,8 @@ node_modules/
 .env
 .env.*
 *.log
+# Private database backups and local Firebase credentials
+backups/private/
+Final 2026 Export.json
+*service-account*.json
+*firebase-adminsdk*.json

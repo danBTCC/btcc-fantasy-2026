@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "season": 2027,
+  "status": "draft",
+  "rulesVersion": null,
+  "startingValues": {
+    "playerBudgetPence": null,
+    "playerBoostPence": null
+  },
+  "rules": {
+    "minimumDrivers": null,
+    "maximumDrivers": null,
+    "seasonLongDriverEnabled": null,
+    "seasonLongDriverPremiumPercent": null,
+    "scoring": null
+  },
+  "players": [],
+  "drivers": []
+}

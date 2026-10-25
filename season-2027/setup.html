@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>2027 Season Setup · BTCC Fantasy</title>
+<link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="setup.css">
+<script defer src="../tools/lib/season-foundation.js"></script><script defer src="setup.js"></script>
+</head>
+<body><main>
+<header><p class="eyebrow">BTCC FANTASY · SEASON WORKSHOP</p><h1>A fresh start for 2027.</h1><p>Set up next season, one decision at a time.</p><span class="badge">Draft · Submissions closed</span></header>
+<aside>This workshop saves on this browser only. Download a copy to keep your work. Your 2026 results and live Firebase data stay unchanged.</aside>
+<p id="status" role="status" aria-live="polite">Loading draft…</p>
+<form id="settings"><section><div class="section-heading"><h2>Starting values</h2><span>01</span></div><p class="hint">Leave undecided values blank. Enter money in pounds.</p><div class="grid">
+<label>Player starting budget (£)<input id="budget" type="number" min="0" step="0.01"></label>
+<label>Player starting boost (£)<input id="boost" type="number" min="0" step="0.01"></label>
+<label>Minimum drivers<input id="minimum" type="number" min="1" step="1"></label>
+<label>Maximum drivers<input id="maximum" type="number" min="1" step="1"></label>
+<label>Season Long Driver<select id="sld"><option value="">Undecided</option><option value="true">Enabled</option><option value="false">Disabled</option></select></label>
+<label>SLD premium (%)<input id="premium" type="number" min="0" step="0.01"></label>
+<label>Rules version<input id="version" type="text" placeholder="Undecided"></label>
+</div><p class="hint">Scoring rules will be configured separately. Saving this draft does not open the season.</p><button type="submit">Save starting values</button></section></form>
+<section><div class="section-heading"><h2>Players</h2><span>02</span></div><p class="hint">Use each returning player's existing account UID. Only their identity carries over.</p>
+<form id="player-form" class="roster-form"><label>Account UID<input name="id" required></label><label>Display name<input name="name" required></label><button type="submit">Add player</button></form>
+<div class="table-wrap"><table><caption class="sr-only">2027 players</caption><thead><tr><th>Name</th><th>Account UID</th><th>Action</th></tr></thead><tbody id="players"></tbody></table></div><p id="player-empty" class="hint">No players added yet.</p></section>
+<section><div class="section-heading"><h2>Drivers</h2><span>03</span></div><p class="hint">Reuse a returning driver's historical ID. Choose their 2027 price and eligibility independently.</p>
+<form id="driver-form" class="roster-form"><label>Driver ID<input name="id" required placeholder="ash-sutton"></label><label>Name<input name="name" required></label><label>Opening price (£)<input name="price" type="number" min="0" step="0.01"></label><label>Tier<input name="tier" placeholder="Undecided"></label><label>Categories<select name="categories"><option value="">Undecided</option><option value="none">None</option><option value="M">Manufacturer</option><option value="I">Independent</option><option value="I,JS">Independent + Jack Sears</option><option value="M,JS">Manufacturer + Jack Sears</option><option value="JS">Jack Sears</option></select></label><button type="submit">Add driver</button></form>
+<div class="table-wrap"><table><caption class="sr-only">2027 drivers</caption><thead><tr><th>Name / ID</th><th>Opening price</th><th>Tier</th><th>Categories</th><th>Action</th></tr></thead><tbody id="drivers"></tbody></table></div><p id="driver-empty" class="hint">No drivers added yet.</p></section>
+<section><div class="section-heading"><h2>Review your draft</h2><span>04</span></div><p id="summary"></p><p class="hint">Players and drivers start with zero points and selection counts. Players have no selections, SLD or team assigned.</p><div class="actions"><button id="download" type="button">Download draft JSON</button><label class="file-label">Import draft JSON<input id="import" type="file" accept=".json,application/json"></label></div><p class="hint">Import replaces this browser's draft after confirmation. Unsaved starting-value edits must be saved before downloading.</p><details><summary>Generated season records</summary><pre id="preview"></pre></details></section>
+<footer>2027 preparation · Local draft editor</footer>
+</main></body></html>
