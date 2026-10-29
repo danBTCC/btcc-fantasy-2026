@@ -8,11 +8,31 @@
     "playerBoostPence": null
   },
   "rules": {
-    "minimumDrivers": null,
-    "maximumDrivers": null,
+    "minimumDrivers": 3,
+    "maximumDrivers": 6,
     "seasonLongDriverEnabled": null,
     "seasonLongDriverPremiumPercent": null,
-    "scoring": null
+    "scoring": null,
+    "tierLimits": {
+      "elite": {
+        "minimum": 0,
+        "maximum": 1
+      },
+      "high": {
+        "minimum": 1,
+        "maximum": 2
+      },
+      "middle": {
+        "minimum": 1,
+        "maximum": 2
+      },
+      "low": {
+        "minimum": 1,
+        "maximum": 3
+      }
+    },
+    "eliteDriverCount": 3,
+    "maximumConsecutiveNormalSelections": 2
   },
   "players": [],
   "drivers": []

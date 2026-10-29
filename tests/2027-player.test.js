@@ -5,6 +5,7 @@ function page(hash = '', snapshot = true) {
   const dom = new JSDOM(fs.readFileSync('season-2027/index.html', 'utf8'), { url: `http://localhost/season-2027/index.html${hash}`, runScripts: 'outside-only' });
   if (snapshot) dom.window.eval(fs.readFileSync('js/data/driver-season-snapshots.js', 'utf8'));
   dom.window.eval(fs.readFileSync('season-2027/player.js', 'utf8'));
+  for (const script of ['selection-model.js','results-data.js','news-data.js','dashboard.js']) dom.window.eval(fs.readFileSync(`season-2027/${script}`, 'utf8'));
   return dom;
 }
 describe('2027 player preview', () => {
@@ -13,9 +14,10 @@ describe('2027 player preview', () => {
   it('shows a clearly labelled example with no assumed starting budget or submission', () => {
     dom = page(); const doc = dom.window.document;
     assert.match(doc.querySelector('.preview-note').textContent, /Example player/);
-    assert.equal(doc.querySelector('.metrics strong').textContent, '0PTS');
-    assert.match(doc.querySelector('.metrics').textContent, /To be confirmed/);
-    assert.equal(doc.querySelector('.selection-panel button').disabled, true);
+    const moment=doc.getElementById('home-moment');moment.value='preseason';moment.dispatchEvent(new dom.window.Event('change'));
+    assert.equal(doc.getElementById('home-points').textContent,'0');
+    assert.equal(doc.getElementById('home-entry-status').textContent,'Not open');
+    assert.match(doc.getElementById('home-timing').textContent,/still being agreed/);
     assert.equal(doc.querySelectorAll('script[src*="firebase"]').length, 0);
   });
   it('navigates among pages and falls back safely for unknown routes', () => {

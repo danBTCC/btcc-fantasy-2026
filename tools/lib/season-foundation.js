@@ -1,6 +1,6 @@
 (function () {
 const CHAMPIONSHIPS = Object.freeze([
-  'overall', 'wingfoot', 'manufacturer', 'independent', 'jacksears',
+  'overall', 'qualifying', 'foreverforward', 'manufacturer', 'independent', 'jacksears',
   'race1', 'race2', 'race3',
 ]);
 const COLLECTIONS = Object.freeze([
