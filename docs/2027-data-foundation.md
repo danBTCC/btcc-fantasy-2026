@@ -155,3 +155,47 @@ The original static `page-home` section is replaced by a dedicated dashboard pre
 Latest-result points, prediction difference, championship gap and Pot winnings reuse the scored Results fixture. The pre-weekend view uses illustrative before-event personal figures and an example nearby-rival group; the separate live standings integration remains outstanding. An illustrative confirmed selection uses the model's adjusted prices and EP. Pre-season has zero points, no position and no entry. The archive/venue card is hidden pre-season, and there is no editable late-season SLD control.
 
 News links use `?article=…` and the News page opens that article without changing reactions. Preview moments write no selections or account records. `mobile.html?page=home` provides the phone-sized review. Tests cover each moment, state clearing, CTA destinations, shared result totals and article routing. Browser visual verification remains outstanding.
+
+## Shared account preview — 30 October 2026
+
+`account.js`/`account.css` enhance the top-right `.account` on all main player pages. They expose a disclosure with profile/sign-out actions or a Sign in link. `account.html` demonstrates sign-in/profile states without a Firebase SDK: disabled credential fields, example sign-in, editable example display name, fixed labelled profile fixtures and sign-out. State contains only a preview boolean and example name in a dedicated browser-storage key; it is not an authentication mechanism. Account interactions never read or delete saved selection drafts.
+
+Sign-in return destinations are restricted to known same-origin `/season-2027/` player pages. Reset/new-player actions remain informational and send nothing. The menu closes outside/on Escape and restores focus. `mobile.html?page=account` offers phone-sized review. Existing real Firebase email/password accounts are the intended eventual integration; this code does not change their credentials or sessions. Tests cover all header placements, state transitions, name rendering, return destination safety and focus. Live access controls and personalised page rendering remain outstanding.
+
+## Theme comparison — 30 October 2026
+
+`themes.html` compares three fixed sample treatments, while `themes.js`/`themes.css` provide shared player-preview controls. The existing accent variable `--lime` is retained as a compatibility token even for amber/red; semantic tokens now cover supporting text, surfaces, borders, highlights and hero backgrounds across the player CSS. Warning/negative-status colours remain distinct. The setup workshop is unchanged.
+
+The theme script applies the stored or explicitly requested valid palette before body rendering, then mounts accessible pressed-state controls. `?theme=lime|amber|red` opens a requested direction; subsequent choices update an existing theme query to avoid stale reloads. Only the theme key is persisted; selection/account data is unaffected. Storage events synchronise other same-origin windows, including phone-preview iframes. Unsupported/stale values fall back safely. The comparison controls are preview-only, not a final account setting or approved palette.
+
+## Admin layout preview — 30 October 2026
+
+`admin.html` / `admin.js` / `admin.css` add the missing Admin destination, using the same account/theme preview controls. Seven hash-routed sections organise the tools found in the existing 2026 administration page. The example publication dialog is a review surface only; no writes, processing runs, real exports or permission changes are available. All operational controls are disabled or described as future integration. The event and submission data are fictional.
+
+Administrator/no-access/signed-out controls are explicitly simulated and independent of the account preview; they are not authentication or authorisation. No role is persisted. All main preview pages expose the tab for owner review. Production tab visibility, verified admin claims, protected reads and write enforcement remain required before live wiring. `mobile.html?page=admin` provides a phone-sized view.
+
+## Personal season history — 30 October 2026
+
+`my-season.html` / `season-history.js` / `season-history.css` and fictional `season-history-data.js` add progress, past-picks and budget-history views. An accessible SVG position chart is paired with event buttons that open picks. The example has four entries across five events, one missed entry, 604 points, an entered-event average of 151 and separate raw budget/boost/deduction snapshots. These are not live account data or agreed starting/boost values.
+
+Account/profile and Paddock links expose the page without adding a new top-level tab. Saved example names do not bind the fixed Alex history to real accounts. Shared account/theme controls remain available. The Oulton cumulative example was aligned with the five-event story; all live 2026 data remains untouched. The complete player 2026 archive is explicitly a future task. The Event 1 SLD journey remains the next audit gap to preview. Tests cover cumulative consistency, missed-event handling, event links, budget arithmetic, empty state and entry points. `mobile.html?page=history` offers phone-sized review.
+
+## Event 1 SLD preview — 31 October 2026
+
+`selection.html` loads `sld-model.js`/`sld.js`. The pure example model allows choice/save only during the unlocked Event 1 phase. Moving to cutoff or a later event locks the saved choice (including null) and discards unsaved edits. It rejects attempts to choose/save/reopen afterwards. An explicit confirmed reset starts a new simulation; it cannot unlock a real selection.
+
+The default later-event Garage example shows permanent no-SLD. `selection.html?sld=event1` and `mobile.html?page=sld` demonstrate the full choice lifecycle. The panel and existing summary show permanent status, +5% pricing policy and unresolved calculation/count integration. No SLD is added to the existing demonstration pick totals or saved driver draft. Tests cover saved versus unsaved boundary behaviour, no-SLD permanence, edit/remove before lock, visible later-event status and simulation-only reset. Live enforcement remains future work.
+
+## Public 2026 archive — 31 October 2026
+
+`archive.html` / `archive.js` / `archive.css` provide historical standings, driver season and driver event views. `archive-stats.js` is an archive-scoped adaptation of the existing public `js/pages/season-stats.js`, retaining all player-review content but using `archive-stats-root`, `#review/<slug>` routing, a relative public data URL and collapsible sections. The original module is unchanged. Sources are the existing `data/season-stats/2026.json`, immutable 2026 driver snapshot and allowlisted event reference. Only those public files are served; the raw history export and backups are not.
+
+Saved positions are displayed from the public review rather than recalculating 2026 standings under new rules. Player reviews retain all eleven sections, including original SLD/Form/Underdog, budgets, consistency, teams and Pot earnings. The archive is linked from account/profile history and The Paddock; `mobile.html?page=archive` provides phone review. Detailed individual historical entries, original official results and full Pot round history are still separate follow-up work. This does not replace the private recovery backup.
+
+## Local account connection — 31 October 2026
+
+The first SDK connection is available only through an explicit local emulator mode. It reads metadata and the signed-in UID's 2027 player record; it performs no player writes and never imports 2026 values. See [setup and verification](2027-local-connection.md). Production remains disconnected and submissions remain closed.
+
+## Confirmed starting values — 1 November 2026
+
+The draft config now starts each new 2027 player at **1000 pence base budget and 0 pence Boost**. Other reset fields continue to start empty/zero. Available-budget protection is applied after adding Boost, not by raising the stored base budget. See [current confirmed mechanics](2027-confirmed-rules.md). Existing emulator fixtures, exported setup files and production records are not automatically migrated by changing this config.

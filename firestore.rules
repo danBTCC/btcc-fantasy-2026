@@ -229,6 +229,15 @@ service cloud.firestore {
       }
     }
 
+    // 2027 connection slice: signed-in players read their own seasonal record.
+    // Client writes/enrolment remain disabled; existing admin claim rules apply.
+    match /seasons/{seasonId} {
+      allow get: if signedIn() && seasonId == '2027';
+      match /players/{uid} {
+        allow get: if seasonId == '2027' && owner(uid);
+      }
+    }
+
     // Admin retains the existing ability to manage all league data. Unlisted or
     // future collections are no longer accidentally readable to the public.
     match /{document=**} {

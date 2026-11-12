@@ -5,11 +5,11 @@ function fixture() {
   return { ...structuredClone(draft), players: [{ id: 'player-a', name: 'Player A', budget: 999, sldDriverId: 'old', teamId: 'old', points: 900 }], drivers: [{ id: 'driver-a', name: 'Driver A', openingPricePence: 250, tier: null, categories: null, seasonFantasyPoints: 999, selectionCount: 999 }] };
 }
 describe('2027 foundation', () => {
-  it('keeps undecided values unset and submissions closed', () => {
+  it('uses confirmed starting values and keeps submissions closed', () => {
     const records = buildFoundation(fixture());
     assert.equal(records[0].data.submissionsOpen, false);
-    assert.equal(records[1].data.budgetPence, null);
-    assert.equal(records[1].data.boostPence, null);
+    assert.equal(records[1].data.budgetPence, 1000);
+    assert.equal(records[1].data.boostPence, 0);
   });
   it('ignores previous playing state and resets every points category', () => {
     const records = buildFoundation(fixture());

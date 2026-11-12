@@ -8,7 +8,7 @@ describe('2027 dedicated standings and pot previews',()=>{
  }
  it('opens the chosen category with a matching highlighted position and preserves the weekend',()=>{
   const w=load('standings','?event=example-thruxton&category=qualifying'),doc=w.document;
-  assert.equal(doc.getElementById('detail-title').textContent,'Qualifying');
+  assert.equal(doc.getElementById('detail-title').textContent,'Race To Pole (R2P)');
   const own=doc.querySelector('.your-row');assert.match(own.textContent,/42 pts/);assert.equal(own.querySelector('.row-rank').textContent,'6');
   assert.match(doc.getElementById('detail-back').href,/event=example-thruxton/);
   const select=doc.getElementById('detail-category');select.value='teams';select.dispatchEvent(new w.Event('change'));

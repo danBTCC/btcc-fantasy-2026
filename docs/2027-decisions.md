@@ -244,3 +244,346 @@ This is a proposal to review, not final approval of the page, new rules or a pro
 ### D22 News and Pit Stop Pot exposure — 29 October 2026
 
 Owner requested more dashboard exposure for News and the Pit Stop Pot. Move them into a prominent paired section immediately after the season-summary metrics, before the longer selection and championship-target panels. Show the featured news headline/excerpt plus a second headline, and a Pot card with scenario-specific draw status, winnings where published and a descriptive link to the dedicated page. Stack these panels on mobile. Remove the previous lower duplicate news section. Implemented for review; no new Pot mechanics or live article publication is implied.
+
+## D23 — Automatic timed and personalised home dashboard
+
+**Agreed on 30 October 2026. Behaviour recorded; live wiring and combined-state preview update outstanding.**
+
+The “Try a weekend moment” dropdown is a development/review tool only. Players must not need to select their dashboard state. The live home must respond automatically to published results, the active event's submission window/cutoff and the signed-in player's actual submitted entry.
+
+- Once results are submitted and ready for player publication, combine the latest-results content with the next event's selection-open content. These are concurrent contexts, not mutually exclusive whole-page states: the latest results concern the completed event, while selection concerns the next event.
+- While selection is open, a player without a submitted team sees the picks-needed prompt.
+- After that player submits their team, automatically show their confirmed-entry presentation. A browser-only saved draft is not a submitted team.
+- At the event cutoff, automatically show the locked/awaiting-results presentation, overriding the open/submitted presentation. Preserve whether that player actually entered; do not imply a missed entry was submitted.
+- When the new results are published, refresh the completed-event summary and return to the combined results/next-selection view when there is another event open. Do not invent a next event at season end.
+
+Latest results and upcoming entry must retain separate event identifiers throughout the page so the previous event's points, prizes and standings are never labelled as the next event's outcomes. Submission confirmation must use authoritative saved-entry state, and lock enforcement needs server-side validation; a local device clock or visual state alone is insufficient. Unprocessed results must not be presented as completed player scoring.
+
+Keep the approved compact personal summaries, News and Pit Stop Pot exposure through these transitions. This decision supersedes treating the five preview moments as the production state machine. Consistent with D15, record the intended behaviour now and implement authoritative live timing/account wiring after visual review.
+
+## D24 — Racing-style names for home and selection
+
+**Agreed on 30 October 2026. Updated in the local navigation and page titles.**
+
+Call the home dashboard **The Paddock** and the driver-selection area **My Garage**. Keep Drivers, Results, Standings and News plainly named for discoverability. Existing routes and example/preview labels remain unchanged; naming does not imply live functionality. Applies to 2027 only.
+
+## D25 — Site-wide sign-in and account access
+
+**Agreed on 30 October 2026. Site-wide account UI implemented as a local visual preview; live authentication remains outstanding.**
+
+Use the top-right header account area for sign-in and account access across the player-facing site. The owner prefers this to the 2026 placement on Submit alone. Signed-out players should see a clear Sign in action; signed-in players should see their initial/name with access to their profile and signing out.
+
+The current A / Alex display is an example, not an authenticated account. Existing Firebase accounts are to be retained for returning 2027 players. Preview sign-in/profile states before connecting live authentication, following the visuals-first workflow. Do not require a duplicate 2027 account.
+
+### D25 account preview implementation — 30 October 2026
+
+Shared top-right account controls now appear on all seven main player pages. The example signed-in menu links to My profile and signs out of the preview; signed-out state shows Sign in and preserves a safe local return destination. The account page previews disabled email/password fields, a labelled demo sign-in action, a profile with an editable example display name, Fantasy Team/season context and sign-out. Password-reset and new-player links explain that their real flows will be connected later; no email is sent.
+
+State and the example name save only in local browser storage. These controls do not authenticate, protect routes, change Firebase sessions or bind fictional Alex results to a real account. Other preview pages continue to show fictional Alex data even when signed out or using a different example display name. No passwords are accepted or stored. A phone-sized account preview is available. Owner visual review is pending.
+
+## D26 — Compare three colour directions before live wiring
+
+**Requested on 30 October 2026. Three local themes prepared for review; no final palette chosen.**
+
+The owner wants a distinct feel from 2026 and agreed to compare colour directions now that the main player layouts exist. Provide Lime/charcoal (current/default), Amber/charcoal (warmer surfaces) and Red/graphite (coral-red accents and restrained burgundy surfaces). Keep layout, example data and rules unchanged for comparison.
+
+A side-by-side comparison page and a shared preview switcher are available across all player pages, the account page and phone-sized preview wrapper. Changing theme updates panels, borders, buttons and highlights as well as the accent, with a local browser preference and same-origin window synchronisation. These are design-preview controls, not a decision to offer player-selectable themes at launch. Lime remains the default pending feedback. Main text/button/accent pairs were checked for WCAG AA normal-text contrast; full visual/device QA remains outstanding.
+
+### D26 colour feedback — 30 October 2026
+
+After comparing the themes, the owner continues to prefer **Lime / charcoal** because the lime stands out against the dark surfaces. Amber is disliked and ruled out as the preferred direction. Red feels darker and recedes into the background rather than providing the same visual impact.
+
+Keep Lime / charcoal as the working/default visual direction. Preserve its clear distinction between bright actions/key figures and quieter supporting panels. The comparison tools can remain for reference; this feedback does not request additional palettes or a player-facing theme preference feature at launch.
+
+## D27 — Admin tab and organised control workspace
+
+**Requested on 30 October 2026. Local visual proposal built; admin layout awaiting owner review.**
+
+Add the missing Admin tab. Review the existing 2026 tools and group the 2027 workspace into Overview, Race weekend, Drivers & pricing, Players & teams, News & Pot, Season settings, and Records & reports. Preserve visibility of submission tracking, results/scoring review, roster and player management, pricing/EP, content, Pot, exports, votes/questionnaires and trophy tracking rather than lose them in the rebuild.
+
+The prototype has an example event workflow, fictional submission tracker and read-only publication review. All live write/scoring/publish tools are disabled. Role-preview controls demonstrate administrator, signed-out and no-access presentations but do not grant permissions or read private data. The Admin tab is visible across preview pages to support review; the live site must show and authorise it only for verified administrators, backed by server/security-rule checks. The existing 2026 Admin remains unchanged.
+
+### D27 owner feedback — 30 October 2026
+
+The owner prefers the new grouped Admin layout, describing the previous version as a patchwork. Keep the organised task-based structure as the working direction. This approves the layout direction, not the completeness of individual tools, workflow policy or live access/write implementation.
+
+## D28 — Coverage audit against the 2026 site
+
+**Requested and completed on 30 October 2026. Findings saved; recommendations await owner prioritisation.**
+
+See [2027 coverage audit](2027-coverage-audit.md) for the source-level comparison of original features with current previews. Main tabs are represented, but personal season history, budget/boost detail, full archive access, Event 1 SLD interactions, some driver/team detail and detailed operational admin screens remain incomplete. Rules-dependent features must not be copied automatically from 2026. Distinguish missing visual work from later live wiring.
+
+The audit found no missing source targets among 222 static local HTML references and recorded 93 passing checks with one emulator-only test skipped. It did not inspect production data or verify live/browser behaviour. Suggested next visual work is personal season history followed by Event 1 SLD, subject to the owner's preference.
+
+## D29 — Fill the coverage-audit gaps, starting with personal season history
+
+**Authorised on 30 October 2026. Personal season visual preview built for review; subsequent audit items remain outstanding.**
+
+The owner asked to continue with the coverage-audit recommendations. Work proceeds as reviewable visual slices under D15. First add personal season history through the profile/account menu and The Paddock rather than another primary navigation tab. Show championship journey, entered/missed events, best finish, wins/podiums, average event points, past picks and budget/boost/deduction history. Include a before-first-result state and distinguish missed entries from valid zero-cost teams.
+
+The prototype uses five fictional events with consistent personal cumulative points ending at 604. The earlier standalone Oulton Park cumulative fixture was corrected to 248 before / 420 after its 172-point result, so the personal timeline proceeds into Thruxton's 420 before / 604 after. This changes example data only. The final 2026 archive remains separate and unbuilt beyond current driver/event references.
+
+SLD choice/locking visuals are next, followed by remaining archive, driver/team detail and detailed Admin work. These remain subject to owner review and outstanding rule decisions; completing the personal history page does not complete the audit checklist or authorise copying 2026 rules into 2027.
+
+### D29 personal history approval — 30 October 2026
+
+The owner confirmed the personal season-history preview works well. Keep its progress, past-picks and budget-history layout as the working design. Live player data, final budget rules and archive integration remain outstanding. Event 1 SLD visuals are the next audit item.
+
+## D30 — Confirmed questionnaire and poll conclusions
+
+**Locked by the owner on 31 October 2026. Recorded in draft configuration and current rules reference; live calculations remain unimplemented.**
+
+- £9.70 minimum budget protection.
+- £0.05 Team of the Weekend bonus.
+- Teams choose their own names.
+- Remove Form Driver; Elite takes over that role.
+- SLD premium reduced to +5%.
+- SLD can interact with Star Driver pricing.
+- Qualifying group performance will score in principle.
+- Keep the Pit Stop Pot broadly intact.
+
+See [confirmed rules](2027-confirmed-rules.md) for explicit values, unresolved calculation details and implementation status. This supersedes earlier pending poll/Form Driver and SLD-premium notes. The minimum protection is not a starting budget; the team bonus is not an initial boost for everyone. Do not invent the budget-floor timing/basis, bonus recipient/tie rules, additive/compounded SLD adjustment order, qualifying points table or final Pot variations.
+
+Elite's provisional 6%/4%/2% premiums, SLD tier/count treatment, other scoring details and actual roster/prices are not confirmed by this message. Existing decisions on SLD timing, tiers and repetition remain intact. No production data changed.
+
+## D31 — Event 1 SLD lifecycle visual preview
+
+**Built on 31 October 2026 as the next D29 audit slice. Owner review pending.**
+
+Add the optional Event 1 choice, save-example action, cutoff and later-event permanent presentation to My Garage. The normal later-event example starts with permanent no-SLD. `?sld=event1` opens a fresh Event 1 example. After simulated cutoff, both a saved driver and saved no-SLD are immutable, remain visible and cannot be reopened by changing the preview stage. A clearly labelled fresh-example reset exists only for review.
+
+The last saved example choice is used at cutoff, not an unsaved picker change. All controls are local in-memory simulations, not real submissions or real lock enforcement. The confirmed +5% premium is explained; no final combined Star Driver/Elite price or SLD tier/count/EP/budget contribution is invented. The choice is therefore deliberately separate from the existing example team totals until those rules are agreed. The selected/permanent status is also visible in the sticky/mobile full summary. No actual account, local driver draft or Firebase record is changed.
+
+## D32 — Browse the preserved 2026 season from the rebuilt site
+
+**Built on 31 October 2026 as the next authorised audit slice. Visual review pending.**
+
+Add an archive destination, linked from the account menu, personal season history and The Paddock rather than another primary tab. It exposes the existing public final standings/player season-review file, immutable driver snapshot and allowlisted driver event reference. Include overall/specialist/team/Pot-earnings tables, all 19 player reviews, final driver statistics and ten events' recorded driver fantasy points.
+
+Retain 2026 WingFoot and Form Driver labels, prices and totals; do not rewrite them for 2027's rules. Reuse the existing published Season Stats content through an archive-scoped renderer, with the eleven player-review sections collapsed for readability. The original 2026 renderer, data files and live site remain unchanged.
+
+This is a browsable archive of those published statistics, not a public database backup or a claim that every original 2026 screen has been migrated. Raw individual entry history, official finishing-order/source links and full round-level Pot history still need separately reviewed sources/integration. No raw full-history export, private questionnaire/vote response or service credential is exposed. The verified backup remains private and separate.
+
+## D33 — First account wiring slice, emulator only
+
+**Implemented 31 October 2026 after owner authorised continuing into wiring.**
+
+Keep the existing visual previews and introduce an explicit localhost-only `?backend=emulator` mode. Use Firebase SDK sign-in/sign-out, stable Auth UID and separate `seasons/2027/players/{uid}` reads. Never fall back to 2026 player budgets, boosts, selections or points. Unset starting values remain visibly unconfigured; missing enrolment is explicit. All competitive writes stay closed. Other page content remains fictional.
+
+The new additive own-record Firestore rules are local and undeployed. Real production account connection, enrolment, profile writes and submissions remain future slices. Verified three SDK emulator integration tests, 16 existing rules tests and 111 preview/model/regression tests. See [local connection instructions](2027-local-connection.md) for the review URL, fictional account, scope and commands.
+
+## D34 — Core gameplay recap and starting values
+
+**Confirmed by the owner on 1 November 2026**, with explicit clarification that **SLD premium is +5%**. The full supplied recap is saved in [2027-gameplay-recap.md](2027-gameplay-recap.md); updated current references are [confirmed rules](2027-confirmed-rules.md) and [selection rules](2027-selection-rules.md).
+
+Start players at £10.00 base and £0.00 Event 1 Boost. Protect available budget using max(base + Boost, £9.70), without raising the underlying base balance. Retain position-based Boost values with 50% Event 2 strength and full strength Events 3–10. Missed submissions score zero and are recorded, with no financial penalty.
+
+Confirm approximately £1.90 average underlying base driver value; final individual prices wait for the grid. Confirm Elite +6%/+4%/+2%, excluded from that base-value pool. Retain Underdog −20%, eligible from the bottom half of the overall driver championship, as an AI-assisted wildcard rather than automatic optimisation. SLD is repetition-exempt and retains +5% while tracking applicable premiums/discounts.
+
+Event 1 has no tiers; normal 3–6 size, budget, SLD and pricing rules still apply. From Event 2, use previous-event fantasy points for all tiers/Elite as a 2027 trial. Preserve the supplied 15–24 active-driver distribution. Tie-break using best event finishes, then championship points, then deterministic fallback. New drivers start Low for their first fantasy event with manually judged initial base values.
+
+Draft configuration records these settings. No production or existing emulator records were changed. Existing selection visuals/engines still need the no-tier Event 1 exception and other newly confirmed mechanics implemented. Outstanding details include exact Boost position values carried from 2026, price adjustment order/rounding, SLD tier/count treatment, exact tied-finish comparison/fallback and newcomer/distribution edge cases. Earlier provisional Elite and unset starting-budget notes are superseded. Detailed scoring, Team of the Weekend award/tie rules, qualifying-group points and exact Pot mechanics remain pending.
+
+## D35 — Admin driver value references
+
+**Requested and added locally on 1 November 2026.** When entering a driver name in Admin → Drivers & pricing, show their lowest, highest and average 2026 value from the owner's supplied 27-driver table. Label provenance and note that part-season averages cover fewer events. Match normalised full names, offer known-name suggestions and explicitly show no reference for unknown drivers; never substitute another driver's values.
+
+A browser-only grid draft retains entered names and leaves every 2027 opening price null. Show the draft's target base-value pool as driver count × £1.90, excluding Elite premiums. Historical averages are visual cues only, never automatically assigned prices. Actual 2027 roster/pricing writes remain unconnected. The organiser will price the confirmed grid later.
+
+Pit Stop Pot figures and payouts remain pending the owner's separate work; do not infer them from the broad retention decision.
+
+## D36 — Additive SLD pricing and tier clarifications
+
+**Confirmed by the owner on 1 November 2026.** All modifiers use original base value and add/subtract: SLD +5%, Elite +6/+4/+2%, Underdog −20%. £2 Elite P1 SLD costs £2.22; £2 Underdog SLD costs £1.70. No compounding. Rounding remains unspecified.
+
+Underdog pool is bottom ceil(active drivers / 2) of actual BTCC championship. Every active driver without a previous-event result starts Low, including returners. Restore excess Low by promoting highest-ranked Low to bottom Middle, repeating as needed.
+
+Tier tie-breaks supersede earlier wording: sum overall fantasy weekend finishing positions across every prior completed event (lower first), actual BTCC points (higher first), current base fantasy value (higher first). Never use individual BTCC race finishes for the first tie-break. Missing historical positions, complete residual ties and cascading Middle/upper-tier overflow remain unresolved; do not invent behaviour.
+
+Event 1 has no tiers, Elite, Elite premium or carried-over repetition restrictions. Team-selection checks are 3–6 and available budget. Existing optional Event 1 SLD choice/lock remains recorded separately. Config and current rule references updated; live engines and production data unchanged.
+
+## D37 — Rounding, common history and reserved Low quota
+
+**Confirmed 3 November 2026.** Use unrounded base for every modifier; combine all additions/subtractions, then round the final driver price once to nearest £0.01. Never round individual premiums. Half-penny tie direction remains unstated.
+
+For tied drivers, compare cumulative overall fantasy weekend finishing positions only for prior completed events with recorded positions for both. Skip to actual BTCC points if no common history. After BTCC points and current base value, use surname then first name alphabetically. Pairwise common-history comparisons may be non-transitive across a larger tied group; multi-driver cycle/group policy needs review before implementing automatic sorting.
+
+Reserve forced-Low drivers within the agreed Low quota before allocating ranked drivers. Example: 20 active, two forced Low → rank others into 3 Elite / 5 High / 6 Middle / 4 Low. Supersedes D36’s promotion process. If forced-Low drivers exceed quota, require an admin/manual exception; never invent a cascade. Configuration/current rules updated only; production and live enforcement unchanged.
+
+## D38 — Shared history for the entire score-tied group
+
+**Confirmed 3 November 2026.** Supersedes D37’s pairwise history wording and resolves its circular-comparison concern. Group drivers by equal immediately previous-event fantasy points. For each whole group, calculate one intersection of prior completed events where every member has a recorded overall fantasy weekend finishing position. Compare each member’s cumulative positions using exactly that same set (lowest first). If empty, skip this step. Do not recompute pairwise or for later subgroups.
+
+Then use actual BTCC championship points descending, current fantasy base value descending, surname ascending and first name ascending. Example A:E1–E5, B:E2–E5, C:E3–E5 → all use E3–E5. Rules/configuration updated; automatic tier enforcement remains unimplemented.
+
+## D39 — Allocation follows the current active grid size
+
+**Clarified by the owner on 3 November 2026.** Choose the predefined distribution row from the current event's active driver total, including newcomers/returners, before reserving forced-Low places. Do not keep prior tier counts and append new drivers. Example: 20 existing plus two newcomers → 22-driver row, 3 Elite / 6 High / 7 Middle / 6 Low. Reserve two Low places; allocate the other 20 as 3 / 6 / 7 / 4. All quotas are respected. Event 1 stays tier-free; forced-Low over-capacity remains a manual exception and grid sizes outside the table remain unspecified.
+
+## D40 — Overall fantasy championship scoring
+
+**Confirmed by the owner on 3 November 2026.** Record Race to Pole positions 1–15 as 10,9,8,7,6,5,5,4,4,3,3,2,2,1,1; 16+ gets zero. Race 1/2/3 normal position points use N−P+1, where N is confirmed active grid size frozen at submission cutoff for the whole event. Persist that historical count; later withdrawals/current roster changes must not alter it or historical rebuilds.
+
+Each applicable Manufacturer/Independent/Jack Sears Fastest Lap is one point, maximum two per driver per race; include bonuses in weekend/overall totals. DNS/DNF/DSQ get zero race-position points. DNF can retain Fastest Lap. NC keeps normal finishing-position points and applicable Fastest Lap. DNS/DSQ Fastest Lap treatment remains unstated; do not infer it from the race-position rule.
+
+Save detailed specification in 2027-overall-scoring.md and draft rules.scoring.overall. Overall weekend total is Race to Pole + three race-position scores + all applicable Fastest Lap bonuses. Qualifying-group and specialist tables remain separate/pending; Pit Stop Pot remains pending. This update records rules/config only, not completed scoring enforcement or event snapshot creation.
+
+### D40 clarification — DNS and DSQ session totals
+
+The owner confirmed that DNS and DSQ earn no points in the affected session: Race to Pole, Race 1, Race 2 or Race 3. Race-position and Fastest Lap components are both zero. This resolves D40's previously unspecified DNS/DSQ bonus treatment. Apply per affected session; do not erase other session scores. DNF/NC treatment remains as specified. Configuration and current scoring references updated; live enforcement remains outstanding.
+
+### D40 clarification — Race to Pole Fastest Lap
+
+The owner confirmed Fastest Lap bonuses also apply to Race to Pole. Apply the same category awards and maximum two bonus points per driver per session across R2P, R1, R2 and R3. DNS/DSQ still zero the affected session including Fastest Lap. Count each applicable session's bonuses once in the overall weekend total. Draft configuration now explicitly lists all four bonus-bearing sessions; live scoring enforcement remains outstanding.
+
+## D41 — Independent standalone championship calculations
+
+**Confirmed by the owner on 3 November 2026.** Rename 2027 Wingfoot/Qualifying table Race To Pole (R2P), retaining internal qualifying key and archived 2026 labels. Seven standalone tables: R2P, R1, R2, R3, Manufacturer, Independents, Jack Sears. Use dynamic N−P+1 scoring: full-grid frozen N for the first four, each category's frozen eligible N and category-relative position for the other three. Persist event cutoff field sizes; never rebuild them from today's roster.
+
+Include relevant session Fastest Lap bonuses; each category FL adds one in its own standalone category table. Keep all calculations independent of Overall; standalone R2P winner earns N positional points while Overall earns the fixed 10. Never add standalone totals to Overall. Full specification saved in 2027-standalone-scoring.md and draft config. Category session aggregation and standalone status treatment still need explicit detail. No scoring engine or production data changed.
+
+### D41 clarification — Category sessions and standalone statuses
+
+**Confirmed by the owner on 6 November 2026.** Manufacturer, Independents and Jack Sears each total R2P plus all three races. Apply each category’s frozen eligible-field-size dynamic scale to every session, including R2P. Standalone R2P remains dynamic; Overall R2P retains its fixed scale.
+
+The same per-session status rules apply throughout standalone scoring: DNS/DSQ zero the affected session including FL; DNF gets no positional points but may retain applicable FL; NC gets normal recorded positional points and applicable FL. Other sessions are unaffected. Draft configuration and current scoring references updated; scoring engine enforcement remains outstanding.
+
+## D42 — Full team bonuses on ties and Forever Forward
+
+**Confirmed 6 November 2026.** Winning/tied teams each receive full +5 team points. All members receive +£0.05 available budget for the next event only, without changing base budget or carrying further. Calculate max(base + Boost + target-event team bonus, 970 pence). Target event must be explicit; no splitting. Winning-team scoring basis and membership snapshot timing remain unspecified.
+
+Forever Forward: positive start-minus-finish gains only, R1/R2/R3, sum selected drivers then weekend and season. DNS/DNF/DSQ zero; valid NC can score. Add starting-grid fields with finishes/statuses in local Admin Race weekend, plus calculated example player standings. Shared pure model handles multi-event aggregation and event-scoped budget bonus. No live Firebase results or existing public standings fixtures overwritten; publication wiring remains future work.
+
+### D42 correction — integrate grid entry into the results workflow
+
+**Owner feedback, 7 November 2026.** Remove the separate bottom-of-page Forever Forward tool. Starting positions belong within step 3, Enter official results. Finishes and statuses are entered once in the shared race results draft and consumed by Forever Forward, never requested again in a separate tool. Put calculated standings in step 4, Preview scoring. Keep race selection compact; leave unentered starting grids blank instead of copying finishing positions. Clearly distinguish incomplete input from valid zero points. The local example uses one in-memory event results draft; production persistence/publication is still outstanding. Event switching must not display Thruxton results under another event.
+
+## D43 — Confirmed 2027 Pit Stop Pot structure
+
+**Confirmed 7 November 2026.** Full specification: 2027-pit-stop-pot.md. At assumed 19 contributors, each of 30 rounds contributes £9.50, total £285. Normal rounds pay drawn £1, podium £1.50/£1/£0.50 and add £5.50 to rollover before drawn-position jackpot (100%/50%/25% for 1st/2nd/3rd). Components add independently.
+
+Checkpoints every five rounds use the supplied 19-position 100% ladder and checkpoint race ranking. Owner explicitly answered that checkpoint rounds put the **full £9.50** into the checkpoint pot, replacing normal draw/podium/jackpot processing. Add existing rollover, distribute all with retained 2026 tie/penny allocation, reset to zero. Round 30 closes all remaining funds.
+
+Draft configuration updated; no production or 2026 code changed. Replay findings are owner-supplied, not reproduced. Normal podium ties and jackpot fractional-penny rounding remain unspecified; do not invent these in a payout engine. Changed participant counts also require reviewed allocation settings.
+
+### D43 implementation direction — retain the 2026 guided workflow
+
+**7 November 2026:** owner asked to reuse the successful 2026 round/tie approach. Reviewed js/pages/pitstop.js. Keep round selection, automatic event/race result lookup, externally drawn-player selection, outcome/review/confirm-save flow, missing-prior-round/score checks and duplicate-save blocking. Keep shared competition ranks. Normal podium ties use the existing guided manual allocation per tied result group, validated against the full 2027 £3 podium pool (2026 used £4); no automatic split invented. Checkpoint combined-percentage and penny allocation remains separate. Per-player attribution within manually allocated groups needs review for a detailed ledger; fractional jackpot penny rounding remains unspecified.
+
+Adapt the new amounts, partial jackpots and checkpoints explicitly; do not copy old rollover logic or skip a checkpoint just because previous rollover is zero. Review recorded in 2027-pit-stop-pot.md; 2026 unchanged.
+
+### D43 workflow approved
+
+**7 November 2026:** owner confirmed retaining the 2026 guided Pit Stop workflow. Keep choose round → load corresponding race results → select externally drawn player on normal rounds → calculate → review → confirm/save, including the existing normal-round manual tie allocation and checkpoint tie/penny handling. Configure payout amounts during the 2027 build using the recorded figures as current defaults. This approval does not discard the agreed 2027 jackpot/checkpoint structure or authorise live payouts.
+
+## D44 — Retain driver-value formula, recalibrate PPV
+
+**Confirmed 7 November 2026.** Keep existing TDV, VV=PPV/TDV, EP=VV×base, d=(GP−EP)/EP and 10% transfer formula, with unchanged £0.10 minimum. Exclude price modifiers from TDV. Update only the 2027 PPV lookup to 442/490/541/595/652/712/775/841/910/982 for grids 15–24. Use the event's cutoff-frozen active grid size; retain historical base/roster inputs for repeatability.
+
+PPV is theoretical Overall scoring pool: three triangular race pools + fixed R2P 70 + all-session FL 12. Approximate starting TDV is N×£1.90; actual TDV remains the existing sum of base values. All supplied PPV entries checked against formula. Owner's replay/£0.01 movement findings recorded as supplied, not reproduced. Existing js/admin/engine.js formula reviewed and left unchanged. Draft config/current reference updated; separate 2027 execution wiring remains outstanding. See 2027-driver-value-engine.md.
+
+## D45 — Previous league champions on The Paddock
+
+**7 November 2026:** owner requested the previous-winners banner from the 2026 homepage plus Steve 2026. Retrieved original names/years from index.html immediately before commit 940243d: Vicky (2023), Olly (2024), Steve (2025). Add Steve (2026) as explicitly supplied by the owner. Display a compact responsive champions banner on the 2027 homepage, latest champion accented in lime. Original 2026 site unchanged.
+
+D45 placement adjustment: owner requested a higher position. Move the champions banner directly below the main homepage hero, before season progress and personal metrics.
+
+D45 final placement: at the owner’s request, place the champions banner above the main “Thruxton is calling” hero box.
+
+## D46 — First gameplay build slice: Event 1 My Garage
+
+**7 November 2026: owner requested commencing the 2027 build.** Implement a separate Event 1 selection context (`selection.html?event=1`) with 3–6 drivers and available-budget validation, no tiers/Elite premiums or carried-over repetition checks. Preserve later-event selection behaviour and isolate browser drafts by event. Connect Event 1 available budget through the shared base + Boost + target-event team bonus calculation, applying the £9.70 floor after additions. Current agreed starting inputs are £10/£0/£0; roster/prices/EP are illustrative, not confirmed grid data or live player records.
+
+Open the existing optional SLD choice in Event 1 mode. Keep its inclusion in pick/budget totals pending team-size/tier-count clarification; do not imply a saved browser draft is a completed official submission. Entry persistence, cutoff enforcement and production integration remain outstanding. Verified 118 local tests (four emulator-dependent cases skipped), including new Event 1 model/UI checks and existing later-event regression checks.
+
+## D47 — Owner-supplied 2027 calendar
+
+**7 November 2026:** record ten event dates and rounds in data/seasons/2027.json, as supplied by the owner. Event 1 Donington Park 10–11 April; Event 2 Brands Hatch Indy 8–9 May; Event 3 Snetterton 29–30 May; Event 4 Oulton Park 12–13 June; Event 5 Thruxton 24–25 July; Event 6 Knockhill 7–8 August; Event 7 Croft 14–15 August; Event 8 Donington Park GP 11–12 September; Event 9 Silverstone 25–26 September; Event 10 Brands Hatch GP 9–10 October. Three consecutive rounds per event, 1–30. Dates are Europe/London calendar dates. Fantasy opening/cutoff timestamps and frozen scoring fields remain unset; do not derive cutoff times from race dates.
+
+Add a readable calendar table alongside the existing calendar image and Event 1 venue/dates to My Garage. Checked weekend dates and complete 1–30 round coverage. Config event metadata is not yet materialised as Firestore event documents; no live event schedule was opened or changed.
+
+### D47 submission cutoff confirmed
+
+**7 November 2026:** owner confirmed 14:00 on the Saturday of every event. Interpret as Europe/London local time, consistent with the UK calendar. All ten 2027 dates fall in BST, so their explicit stored cutoffs are 14:00 +01:00 (13:00 UTC). Populate submissionCutoffAt for each configured event and record recurring local-time policy. Calendar and Event 1 labels updated. Opening times remain unset. Configuration does not itself implement server-side locks, grid snapshots or live event writes.
+
+## D48 — SLD counts normally; integrated selection calculation
+
+**Confirmed 7 November 2026.** SLD counts once towards 3–6, full budget spend and its current tier min/max; no separate category. Only normal repetition is exempt. Retain +5% original-base premium with additive Elite +6/+4/+2 or Underdog −20, rounding final price once. Event 1 has no Elite premium.
+
+Implement local shared driver pricing and saved SLD identity in My Garage. Recalculate cards, summary, budget, EP/count/tier validation on saving SLD choice, and retain identity with the event browser draft. Never auto-add an extra driver solely by choosing its designation. Saved choice governs pricing; unsaved chooser changes remain labelled. Cutoff simulation still uses its last saved choice. Authoritative season persistence and server cutoff validation remain outstanding. Supersedes prior unresolved SLD counting notes.
+
+### D48 local selection review approved
+
+**11 November 2026:** owner checked the current My Garage/SLD implementation and reported no issues. Retain the reviewed selection behaviour as the working baseline. This is approval of the current local experience, not verification of unbuilt live persistence or server cutoff enforcement. Next build slice is account-linked Event 1 entry persistence and cutoff validation in the isolated local Firebase environment.
+
+## D49 — Account-linked local Event 1 persistence and cutoff
+
+**11 November 2026:** owner authorised continuing after approving the selection experience. Implement an explicitly enabled localhost entry endpoint backed only by demo-btcc-2027 Auth/Firestore emulators. Derive UID from verified token; load that player's 2027 budget and event roster; validate/reprice picks and SLD server-side; transactionally create/update own Event 1 entry. Reject unknown/duplicate/over-budget/invalid-sized entries, unexpected request fields, stale revisions and saves outside the event window. Cutoff is server time >= configured cutoff, never a client-clock authorisation decision.
+
+My Garage emulator mode loads/saves/reloads the account entry, isolates browser drafts, labels local fixture data, hides SLD stage simulation and shows locked saved entries. Sign-out/account change clears loaded picks and requires reload. Production event openings remain unset; the seed tool's named local fixture has an explicit review window and fictional roster. No production data/2026 records changed and direct browser competitive writes remain closed. Documentation: 2027-local-connection.md. Future work includes dashboard account state, event-wide grid snapshot and later-event permanent SLD wiring; do not imply those are complete.
+
+### D48/D49 correction — SLD picker reserves its normal team slot
+
+**11 November 2026:** owner found choosing an SLD did not appear in the selected team and its main card remained freely selectable. Saving the Event 1 SLD choice now adds that driver once to the same selected-driver IDs; an already-selected driver is not duplicated. Summary/review identify SLD and charge its adjusted price. Its Event 1 card shows SLD selected; change/clear the designation through the SLD control before removing that pick. A full six-driver team rejects adding a seventh via SLD and leaves the saved designation intact. Event 1 validation also requires a designated SLD to be in the team's IDs, closing the equivalent API gap. Clearing the designation leaves the driver as an ordinary removable pick. Existing saved entries are not rewritten automatically. Later-event compulsory-selection policy is not inferred by this Event 1 UI correction.
+
+### D49 owner verification — SLD and account persistence
+
+**11 November 2026:** owner confirmed the corrected SLD selection works and the sign-out/sign-in test also passes. Retain this as the reviewed local account-entry baseline. This confirms the tested local save/reload journey; production deployment, dashboard integration and later-event lifecycle remain outstanding.
+
+### D46 visual correction — shorter desktop windows
+
+**11 November 2026:** owner reported sticky selection summary sticking partly off-screen in a non-maximised browser. Desktop summary previously had no viewport height constraint. At widths above 850px, cap its border-box height at viewport minus 40px (20px top/bottom clearance) and enable internal vertical scrolling. Keep sticky positioning and existing mobile sheet rules. Make summary keyboard-focusable for scroll access and provide visible focus indication. No selection/calculation change.
+
+## D50 — Account-connected Paddock entry status
+
+**11 November 2026:** owner authorised connecting the dashboard after approving the sticky-summary fix. In explicit emulator mode, hide the manual weekend-moment selector and load the same authenticated Event 1 endpoint as My Garage. Automatically derive picks needed, submitted, closed/not-open or locked (with/without an entry). Show account name, own stored 2027 points, saved driver IDs/names, SLD, total spend and saved Predicted Points; never substitute the fictional Thruxton entry or championship positions.
+
+Refresh on focus, visibility/pageshow and periodic polling; advance the cutoff display from server time using monotonic elapsed time. Clear own entry data immediately on sign-out/account change and discard stale responses. Load errors remain unavailable, never misreported as no submission. Preserve the agreed homepage layout/champions banner; leave other news/Pot/result destinations labelled as examples until their account data is wired. Ordinary preview mode retains visual scenario controls for design review. No live production or 2026 changes.
+
+### D50 owner verification — saved edits appear without manual refresh
+
+**11 November 2026:** owner verified sign-in → Paddock shows submitted entry/picks → My Garage driver swap/save → return to Paddock shows the changed selection without manual refresh. Approved this account-to-dashboard journey and specifically valued automatic freshness compared with 2026. Carry that expectation into subsequent 2027 wiring: refresh relevant data after successful writes and on returning to views, without requiring the player to reload the page. This is a design/behaviour requirement for future slices, not a claim all existing preview pages are already connected or updated in real time.
+
+## D51 — Shared header next-cutoff countdown
+
+**11 November 2026:** owner requested countdown between league branding and account/profile so it appears across pages. Add to the eleven shared player/Admin headers, showing next scheduled venue and days/hours/minutes/seconds, linking to Calendar. On narrow screens it occupies a compact second header row. Derive remaining time from server clock plus monotonic elapsed time, refresh schedule/time on focus/visibility/pageshow and periodically, and move to the next scheduled cutoff after the previous one passes. No next deadline shows no cutoff scheduled; clock/load failure shows unavailable rather than a fabricated countdown.
+
+In emulator entry mode the server merges configured dates with stored event cutoff metadata so My Garage and header respect the same event deadline. Expose only event names/IDs/cutoff timestamps in the loopback schedule response, no account or entry data. Ordinary preview uses configured dates. This is the next cutoff, not an assertion that the next event is open for submissions. Use the agreed Saturday 14:00 Europe/London deadlines. Selection acceptance remains server-enforced. No production deployment or 2026 changes.
+
+## D52 — Shared results entry and Overall scoring preview
+
+**11 November 2026:** owner authorised starting the results/scoring section. Extend the established step 3 results editor with R2P and R1/R2/R3, category FL checkboxes, finishes/statuses, race starting grids and one source link per session. Keep the same draft for Overall and Forever Forward; no duplicate finish entry or separate bottom-of-page tool.
+
+Add a shared pure Overall scorer for fixed R2P scale, frozen-grid race scale, relevant FL bonuses and per-session DNS/DSQ/DNF/NC behaviour. Validate known statuses, finite valid classified positions, duplicate classified places, eligible/nonduplicate FL awards and maximum two per driver per session. Prevent duplicate category FL winners and unknown/duplicate selected drivers. Preview driver and player session/weekend totals separately from all specialist calculations.
+
+Keep the existing six-driver fictional Thruxton fixture and frozen 22-driver example scale clearly labelled as partial; this is not the real Donington event, authoritative roster or complete event validation. Missing all-grid results/source information must block publication in the future publisher. Overall previews do not require starting grids; FF waits for its race grids. Publishing remains disabled; no results persistence, public standings or account points are changed in this slice. Completed live entry/cutoff features remain separate. See 2027-overall-scoring.md for current implementation status.
+
+### D52 owner verification — shared scoring and zero statuses
+
+**11 November 2026:** owner confirmed changing a result updates both driver and player scores, and subsequently confirmed the suggested DNS/DSQ zero-session check works too. Retain the reviewed shared Overall calculation behaviour. This verifies the local partial fixture only; publication/persistence and standalone championship calculations remain separate build work.
+
+## D53 — Seven standalone calculations from the shared results draft
+
+**11 November 2026:** owner authorised continuing after verifying Overall result/status updates. Add R2P, Race 1/2/3, Manufacturer, Independents and Jack Sears to the step 4 championship selector, with separate player and driver views. Reuse step 3 results; never add specialist totals into Overall. Full-grid tables use the frozen full-grid dynamic scale and applicable session FL. Category tables rank eligible classified drivers within each session and use their frozen category size, summing R2P and all three races with only the matching category FL. Retain DNS/DSQ zero, DNF FL and NC classified-position behaviour.
+
+Expand the formerly partial six-driver fixture with 16 explicitly fictional example drivers to provide a complete 22-driver classification. Freeze example category IDs/counts once: Manufacturer 14, Independents 8, Jack Sears 6. Do not recalculate those counts after statuses change. Category engine rejects incomplete full roster or inconsistent eligibility snapshots; shared invalid classification/FL data blocks preview rather than guessing missing positions. Editing a finish into another driver's occupied position is invalid until the corresponding results are corrected.
+
+All data remains fictional, in-memory, and unpublished. This supersedes D52's partial-fixture limitation for the current local calculation example only; no actual event cutoff snapshot, result persistence, public championship update or Admin authorisation flow has been completed by this slice. Pure model and UI checks verify independent calculations, snapshots, category-relative ordering, FL/status treatment and switching back to unchanged Overall totals.
+
+### D53 owner review approved
+
+**12 November 2026:** owner reviewed the seven standalone championship calculation previews and confirmed all good. Retain the shared result-entry/championship-selector experience as the approved working baseline. The review concerns the fictional local calculation example, not unbuilt authenticated results persistence or publication. Next slice: save/reload a shared Admin results draft, then validate and review before any local publication wiring.
+
+## D54 — Authenticated local Admin draft persistence
+
+**12 November 2026:** owner authorised continuing after approving standalone scoring. Extract the fictional shared results fixture into a browser/Node module, and add a dedicated emulator-only Admin draft endpoint. Store only `seasons/2027/result_drafts/example-thruxton`, with raw shared results/source fields, revision, savedBy, savedAt and status draft. No scores/public standings/published results are written.
+
+Require verified current Admin claims for read/save; the preview access selector cannot grant persistence access. Use a separate named local administrator fixture (admin@example.test), leaving Alex's player permissions intact. Server rejects stale revisions and frozen roster, category field, player pick or identity changes. Drafts may retain incomplete entries/temporary duplicate positions during editing; scoring preview still validates them. Missing source links are allowed in a draft, not a statement of publication readiness.
+
+Integrate save/reload controls into step 3. Preserve unsaved edits on request failures; confirm before discarding edits on reload; snapshot pending saves so edits made during a save are not falsely marked saved. Refresh saved data on returning only when no unsaved edits exist. Clear/disable workspace on Admin session loss; server checks apply to every request. Separate Admin sign-in required for review; production and 2026 unchanged.
+
+Verified 151 local tests, including service permission/schema/revision checks and UI fresh-page restore. Real emulator HTTP test verified save, reload after fresh login, simultaneous revision conflict, ordinary-player 403 and anonymous 401; previous example draft restored afterwards. Publishing/review wiring and real-event data integration remain the next slice.
+
+### Session parked — 12 November 2026
+
+Owner asked to save everything and stop for the night. D54 Admin draft save/reload awaits the owner's test next session. Automated checks are not a substitute for that pending review. Save a local Git checkpoint; no push or deployment requested.

@@ -4,6 +4,41 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const files = {
+  '/season-2027/firebase-session.js': ['season-2027/firebase-session.js', 'text/javascript'],
+  '/season-2027/firebase-runtime.js': ['season-2027/firebase-runtime.js', 'text/javascript'],
+  '/season-2027/connected-account.js': ['season-2027/connected-account.js', 'text/javascript'],
+  '/season-2027/vendor/firebase-app-compat.js': ['node_modules/firebase/firebase-app-compat.js', 'text/javascript'],
+  '/season-2027/vendor/firebase-auth-compat.js': ['node_modules/firebase/firebase-auth-compat.js', 'text/javascript'],
+  '/season-2027/vendor/firebase-firestore-compat.js': ['node_modules/firebase/firebase-firestore-compat.js', 'text/javascript'],
+  '/season-2027/archive.html': ['season-2027/archive.html', 'text/html'],
+  '/season-2027/archive.js': ['season-2027/archive.js', 'text/javascript'],
+  '/season-2027/archive-stats.js': ['season-2027/archive-stats.js', 'text/javascript'],
+  '/season-2027/archive.css': ['season-2027/archive.css', 'text/css'],
+  '/data/season-stats/2026.json': ['data/season-stats/2026.json', 'application/json'],
+  '/season-2027/sld-model.js': ['season-2027/sld-model.js', 'text/javascript'],
+  '/season-2027/sld.js': ['season-2027/sld.js', 'text/javascript'],
+  '/season-2027/my-season.html': ['season-2027/my-season.html', 'text/html'],
+  '/season-2027/season-history.js': ['season-2027/season-history.js', 'text/javascript'],
+  '/season-2027/season-history-data.js': ['season-2027/season-history-data.js', 'text/javascript'],
+  '/season-2027/season-history.css': ['season-2027/season-history.css', 'text/css'],
+  '/season-2027/admin.html': ['season-2027/admin.html', 'text/html'],
+  '/season-2027/driver-value-reference.js': ['season-2027/driver-value-reference.js', 'text/javascript'],
+  '/season-2027/admin-driver-reference.js': ['season-2027/admin-driver-reference.js', 'text/javascript'],
+  '/season-2027/gameplay-model.js': ['season-2027/gameplay-model.js', 'text/javascript'],
+  '/season-2027/standalone-scoring.js': ['season-2027/standalone-scoring.js', 'text/javascript'],
+  '/season-2027/overall-scoring.js': ['season-2027/overall-scoring.js', 'text/javascript'],
+  '/season-2027/results-draft-fixture.js': ['season-2027/results-draft-fixture.js', 'text/javascript'],
+  '/season-2027/admin-forward.js': ['season-2027/admin-forward.js', 'text/javascript'],
+  '/season-2027/admin.js': ['season-2027/admin.js', 'text/javascript'],
+  '/season-2027/admin.css': ['season-2027/admin.css', 'text/css'],
+  '/season-2027/themes.html': ['season-2027/themes.html', 'text/html'],
+  '/season-2027/themes.js': ['season-2027/themes.js', 'text/javascript'],
+  '/season-2027/themes.css': ['season-2027/themes.css', 'text/css'],
+  '/season-2027/account.html': ['season-2027/account.html', 'text/html'],
+  '/season-2027/cutoff-countdown.js': ['season-2027/cutoff-countdown.js', 'text/javascript'],
+  '/season-2027/account.js': ['season-2027/account.js', 'text/javascript'],
+  '/season-2027/account.css': ['season-2027/account.css', 'text/css'],
+  '/season-2027/dashboard-connected.js': ['season-2027/dashboard-connected.js', 'text/javascript'],
   '/season-2027/dashboard.js': ['season-2027/dashboard.js', 'text/javascript'],
   '/season-2027/dashboard.css': ['season-2027/dashboard.css', 'text/css'],
   '/season-2027/news.html': ['season-2027/news.html', 'text/html'],
@@ -44,10 +79,13 @@ const files = {
   '/data/seasons/2027.json': ['data/seasons/2027.json', 'application/json'],
   '/favicon.svg': ['favicon.svg', 'image/svg+xml'],
 };
+const entryHandler=process.env.BTCC_2027_ENTRY_API==='1'?require('./lib/2027-entry-service').createLocalHandler():null;
 const port = Number(process.env.BTCC_PREVIEW_PORT || 2027);
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Invalid preview port');
 http.createServer((req, res) => {
   const pathname = new URL(req.url, 'http://localhost').pathname;
+  if(pathname==='/api/2027/clock'&&req.method==='GET'){if(entryHandler){entryHandler(req,res);return;}res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({serverNow:new Date().toISOString()}));return;}
+  if(pathname==='/api/2027/event1-entry'||pathname==='/api/2027/admin/results-draft'){if(entryHandler){entryHandler(req,res);return;}res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Local account entry service is not running.'}));return;}
   if (pathname === '/') { res.writeHead(302, { Location: '/season-2027/index.html' }); res.end(); return; }
   const entry = files[pathname];
   if (!entry || !['GET', 'HEAD'].includes(req.method)) { res.writeHead(404); res.end('Not found'); return; }

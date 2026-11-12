@@ -56,3 +56,19 @@ The allowlisted preview server does not serve private backups or credentials. It
 Latest checkpoint checks: **80 tests passed**, with one emulator-only test skipped outside the emulator. Foundation isolation/repeat protection and backup restoration passed in earlier emulator runs. Local HTTP checks passed on preview routes. Browser visual/device verification remains outstanding; the owner has reviewed the visible previews.
 
 Nothing is pushed or published as part of this local Git checkpoint. No live Firebase records changed. Live authentication, season data wiring, full admin tools, authoritative validation/scoring and launch verification are still outstanding.
+
+## Build started — 7 November 2026
+
+First gameplay slice: `selection.html?event=1` implements tier-free 3–6 driver selection with base prices, clean repetition state, isolated event draft and shared available-budget formula. Default selection page retains later-event examples. SLD choice is visible but not included in totals pending its counting rule. All roster/prices/metrics remain examples. No live submissions or production changes. Next slices: authoritative event data, selection/cutoff persistence and server validation; scoring/value/tier engines against frozen event inputs. See D46.
+
+## Admin draft persistence — 12 November 2026
+
+Dedicated local Admin account admin@example.test / Example2027! created using seed --with-admin. Connected Admin URL: admin.html?backend=emulator#weekend. Step 3 now saves/reloads raw shared fictional event results to seasons/2027/result_drafts/example-thruxton via admin-only loopback API, with conflict revisions and author/time metadata. Frozen fields/player picks protected server-side. Scoring views recalculate; no publication yet. Alex remains non-admin. D54/local-connection docs cover tests and setup. Next: review/publication integration against authoritative event snapshots; do not publish the fictional fixture as a real event.
+
+## End-of-session checkpoint — 12 November 2026
+
+Owner requested saving all progress and stopping for the night. Latest Admin draft persistence (D54) has passed automated/local emulator checks but **owner review is still pending**, planned for the next session. Resume with that review, not publication.
+
+Review: sign out of Alex; sign in via account.html?backend=emulator using admin@example.test / Example2027!; open admin.html?backend=emulator#weekend; edit step 3 → Save results draft → sign out/in → verify loaded draft. Current previews are on http://127.0.0.1:2028. Emulator Auth 9099, Firestore 8085, demo-btcc-2027 only. Restart commands and fixture setup are in 2027-local-connection.md. Draft changes do not publish scores.
+
+Approved by owner so far: player entry/SLD save and login reload; automatic Paddock updates; shorter-window summary scrolling; shared Overall and seven standalone scoring previews; countdown placement. Preserve agreed layout and rules. Production and original 2026 remain unmodified by execution; additive Firestore rules are undeployed. Further work after Admin approval: authoritative event snapshots, review/publication wiring and account results/standings refresh.

@@ -4,15 +4,143 @@
   "status": "draft",
   "rulesVersion": null,
   "startingValues": {
-    "playerBudgetPence": null,
-    "playerBoostPence": null
+    "playerBudgetPence": 1000,
+    "playerBoostPence": 0
   },
   "rules": {
     "minimumDrivers": 3,
     "maximumDrivers": 6,
-    "seasonLongDriverEnabled": null,
-    "seasonLongDriverPremiumPercent": null,
-    "scoring": null,
+    "seasonLongDriverEnabled": true,
+    "seasonLongDriverPremiumPercent": 5,
+    "scoring": {
+      "overall": {
+        "raceToPolePointsByPosition": [
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          5,
+          4,
+          4,
+          3,
+          3,
+          2,
+          2,
+          1,
+          1
+        ],
+        "raceToPolePointsBeyondScale": 0,
+        "racePositionScale": "frozen-event-grid-size-minus-position-plus-one",
+        "gridSizeSource": "active-drivers-at-submission-cutoff",
+        "gridSizeFreeze": "submission-cutoff",
+        "sameGridSizeForAllRaces": true,
+        "racePositionPointsByStatus": {
+          "DNS": 0,
+          "DNF": 0,
+          "DSQ": 0,
+          "NC": "normal-finishing-position"
+        },
+        "fastestLapPointsByCategory": {
+          "manufacturer": 1,
+          "independent": 1,
+          "jacksears": 1
+        },
+        "fastestLapAllowedStatuses": [
+          "DNF",
+          "NC"
+        ],
+        "fastestLapOtherStatusPolicy": {
+          "DNS": "zero",
+          "DSQ": "zero"
+        },
+        "weekendComponents": [
+          "race-to-pole",
+          "race1-position",
+          "race2-position",
+          "race3-position",
+          "all-fastest-lap-bonuses"
+        ],
+        "zeroScoreStatusesBySession": {
+          "race-to-pole": [
+            "DNS",
+            "DSQ"
+          ],
+          "race1": [
+            "DNS",
+            "DSQ"
+          ],
+          "race2": [
+            "DNS",
+            "DSQ"
+          ],
+          "race3": [
+            "DNS",
+            "DSQ"
+          ]
+        },
+        "fastestLapSessions": [
+          "race-to-pole",
+          "race1",
+          "race2",
+          "race3"
+        ],
+        "fastestLapMaximumPerDriverPerSession": 2
+      },
+      "standalone": {
+        "independentOfOverall": true,
+        "positionScale": "frozen-eligible-field-size-minus-category-position-plus-one",
+        "fullGridTables": [
+          "qualifying",
+          "race1",
+          "race2",
+          "race3"
+        ],
+        "displayNames": {
+          "qualifying": "Race To Pole (R2P)",
+          "race1": "Race 1",
+          "race2": "Race 2",
+          "race3": "Race 3",
+          "manufacturer": "Manufacturer",
+          "independent": "Independents",
+          "jacksears": "Jack Sears"
+        },
+        "categoryTables": [
+          "manufacturer",
+          "independent",
+          "jacksears"
+        ],
+        "fieldSizeFreeze": "submission-cutoff",
+        "historicalFieldSizesRequired": true,
+        "categoryFastestLapBonusPoints": 1,
+        "fullGridFastestLapPolicy": "applicable-session-bonuses",
+        "categorySessionAggregation": [
+          "race-to-pole",
+          "race1",
+          "race2",
+          "race3"
+        ],
+        "statusPolicy": "same-as-overall-per-session",
+        "categoryScaleSameForAllSessions": true
+      },
+      "foreverForward": {
+        "sessions": [
+          "race1",
+          "race2",
+          "race3"
+        ],
+        "formula": "max-start-minus-finish-zero",
+        "zeroStatuses": [
+          "DNS",
+          "DNF",
+          "DSQ"
+        ],
+        "ncWithValidFinishEnabled": true,
+        "aggregate": "selected-drivers-then-weekend-then-season",
+        "contributesToOverall": false
+      }
+    },
     "tierLimits": {
       "elite": {
         "minimum": 0,
@@ -32,8 +160,411 @@
       }
     },
     "eliteDriverCount": 3,
-    "maximumConsecutiveNormalSelections": 2
+    "maximumConsecutiveNormalSelections": 2,
+    "minimumBudgetProtectionPence": 970,
+    "teamOfTheWeekendBonusPence": 5,
+    "teamsChooseNames": true,
+    "formDriverEnabled": false,
+    "eliteReplacesFormDriver": true,
+    "seasonLongDriverStarPricingInteractionEnabled": true,
+    "qualifyingGroupScoringEnabled": true,
+    "pitStopPotApproach": "2027-confirmed-structure",
+    "minimumBudgetProtectionBasis": "base-plus-boost-plus-next-event-team-bonus",
+    "budgetBoostEnabled": true,
+    "budgetBoostStrengthPercentByEvent": {
+      "1": 0,
+      "2": 50,
+      "3": 100,
+      "4": 100,
+      "5": 100,
+      "6": 100,
+      "7": 100,
+      "8": 100,
+      "9": 100,
+      "10": 100
+    },
+    "budgetBoostPositionValuesPence": null,
+    "missedSubmissionPoints": 0,
+    "missedSubmissionBudgetPenaltyPence": 0,
+    "targetAverageBaseDriverValuePence": 190,
+    "elitePremiumPercentByPosition": [
+      6,
+      4,
+      2
+    ],
+    "elitePremiumIncludedInBaseValuePool": false,
+    "underdogEnabled": true,
+    "underdogDiscountPercent": 20,
+    "underdogEligibility": "bottom-half-overall-driver-championship",
+    "underdogSelectionMethod": "manual-ai-assisted-wildcard",
+    "seasonLongDriverRepetitionExempt": true,
+    "seasonLongDriverTracksPricingAdjustments": true,
+    "pricingAdjustmentOrder": "additive-from-base",
+    "pricingRounding": "nearest-penny-final-price-only",
+    "eventOneTiersEnabled": false,
+    "tierBasis": "previous-event-fantasy-points",
+    "tierBasisTrialSeason": 2027,
+    "tierTieBreaks": [
+      "cumulative-fantasy-weekend-position-ascending",
+      "actual-btcc-championship-points-descending",
+      "current-base-value-descending",
+      "surname-ascending-then-first-name-ascending"
+    ],
+    "tierFinishComparisonMethod": "sum-fantasy-weekend-positions-common-to-entire-previous-event-score-tie-group",
+    "tierDeterministicFallback": "surname-ascending-then-first-name-ascending",
+    "newDriverFirstEventTier": "low",
+    "newDriverInitialValueMethod": "manual",
+    "tierPopulationByActiveDriverCount": {
+      "15": {
+        "elite": 3,
+        "high": 4,
+        "middle": 4,
+        "low": 4
+      },
+      "16": {
+        "elite": 3,
+        "high": 4,
+        "middle": 5,
+        "low": 4
+      },
+      "17": {
+        "elite": 3,
+        "high": 4,
+        "middle": 5,
+        "low": 5
+      },
+      "18": {
+        "elite": 3,
+        "high": 5,
+        "middle": 5,
+        "low": 5
+      },
+      "19": {
+        "elite": 3,
+        "high": 5,
+        "middle": 6,
+        "low": 5
+      },
+      "20": {
+        "elite": 3,
+        "high": 5,
+        "middle": 6,
+        "low": 6
+      },
+      "21": {
+        "elite": 3,
+        "high": 5,
+        "middle": 7,
+        "low": 6
+      },
+      "22": {
+        "elite": 3,
+        "high": 6,
+        "middle": 7,
+        "low": 6
+      },
+      "23": {
+        "elite": 3,
+        "high": 6,
+        "middle": 7,
+        "low": 7
+      },
+      "24": {
+        "elite": 3,
+        "high": 6,
+        "middle": 8,
+        "low": 7
+      }
+    },
+    "underdogOddGridRounding": "eligible-count-up",
+    "noPreviousEventResultTier": "low",
+    "eventOneEliteEnabled": false,
+    "eventOneElitePremiumsEnabled": false,
+    "eventOneCarryOverRepetitionEnabled": false,
+    "pricingModifierBase": "unrounded-base-value",
+    "tierMissingCommonHistory": "skip-to-actual-btcc-championship-points",
+    "forcedLowAllocation": "reserve-within-low-quota-before-ranked-allocation",
+    "forcedLowOverCapacity": "admin-manual-exception-required",
+    "tierHistoryGroupPolicy": "freeze-common-event-set-for-original-score-tie-group",
+    "tierPopulationCountBasis": "current-event-active-grid-including-new-and-returning-drivers",
+    "teamOfTheWeekend": {
+      "teamBonusPoints": 5,
+      "tiedWinners": "full-bonus-each",
+      "memberBudgetBonusPence": 5,
+      "memberBonusDuration": "next-event-only",
+      "changesBaseBudget": false,
+      "applyBeforeBudgetProtection": true,
+      "winnerDetermination": null,
+      "membershipSnapshotTiming": null
+    },
+    "pitStopPot": {
+      "assumedPlayerCount": 19,
+      "contributionPerPlayerPerRoundPence": 50,
+      "seasonRounds": 30,
+      "normalRound": {
+        "drawnPlayerPence": 100,
+        "podiumPence": [
+          150,
+          100,
+          50
+        ],
+        "rolloverContributionPence": 550,
+        "jackpotPercentByDrawnPosition": {
+          "1": 100,
+          "2": 50,
+          "3": 25
+        },
+        "addContributionBeforeJackpot": true,
+        "componentsAdditive": true,
+        "podiumTiePolicy": "retain-2026-guided-manual-result-group-allocation",
+        "jackpotPennyRounding": null
+      },
+      "checkpoints": {
+        "rounds": [
+          5,
+          10,
+          15,
+          20,
+          25,
+          30
+        ],
+        "roundContributionPence": 950,
+        "normalDrawPodiumAndJackpotEnabled": false,
+        "potBasis": "prior-rollover-plus-full-round-contribution",
+        "rankingBasis": "checkpoint-race-fantasy-result",
+        "ladderBasisPoints": [
+          2000,
+          1000,
+          800,
+          700,
+          600,
+          560,
+          520,
+          480,
+          440,
+          400,
+          360,
+          340,
+          320,
+          300,
+          280,
+          260,
+          240,
+          220,
+          180
+        ],
+        "ties": "share-combined-occupied-percentages",
+        "pennyAllocation": "retain-2026-largest-remainder-group-then-split",
+        "rolloverAfterPence": 0
+      },
+      "finalRolloverRequiredPence": 0
+    },
+    "driverValueEngine": {
+      "formulaApproach": "retain-2026",
+      "transferRatePercent": 10,
+      "minimumBaseValuePence": 10,
+      "ppvByFrozenActiveGridSize": {
+        "15": 442,
+        "16": 490,
+        "17": 541,
+        "18": 595,
+        "19": 652,
+        "20": 712,
+        "21": 775,
+        "22": 841,
+        "23": 910,
+        "24": 982
+      },
+      "ppvGridSizeSource": "event-cutoff-frozen-active-driver-count",
+      "ppvBasis": "theoretical-available-overall-points",
+      "raceToPolePool": 70,
+      "fastestLapPool": 12,
+      "tdvIncludesPricingModifiers": false,
+      "tdvSource": "event-base-driver-value-snapshot",
+      "targetAverageBaseValuePence": 190
+    },
+    "submissionCutoffPolicy": {
+      "day": "event-saturday",
+      "localTime": "14:00",
+      "timeZone": "Europe/London"
+    },
+    "seasonLongDriverCountsTowardsTeamSize": true,
+    "seasonLongDriverCountsTowardsBudget": true,
+    "seasonLongDriverCountsTowardsTierLimits": true,
+    "seasonLongDriverSeparateSelectionCategory": false
   },
   "players": [],
-  "drivers": []
+  "drivers": [],
+  "events": [
+    {
+      "id": "event_01",
+      "eventNumber": 1,
+      "name": "Donington Park",
+      "startDate": "2027-04-10",
+      "endDate": "2027-04-11",
+      "timeZone": "Europe/London",
+      "rounds": [
+        1,
+        2,
+        3
+      ],
+      "submissionOpensAt": null,
+      "submissionCutoffAt": "2027-04-10T14:00:00+01:00",
+      "frozenActiveGridSize": null,
+      "frozenCategoryFieldSizes": null
+    },
+    {
+      "id": "event_02",
+      "eventNumber": 2,
+      "name": "Brands Hatch Indy",
+      "startDate": "2027-05-08",
+      "endDate": "2027-05-09",
+      "timeZone": "Europe/London",
+      "rounds": [
+        4,
+        5,
+        6
+      ],
+      "submissionOpensAt": null,
+      "submissionCutoffAt": "2027-05-08T14:00:00+01:00",
+      "frozenActiveGridSize": null,
+      "frozenCategoryFieldSizes": null
+    },
+    {
+      "id": "event_03",
+      "eventNumber": 3,
+      "name": "Snetterton",
+      "startDate": "2027-05-29",
+      "endDate": "2027-05-30",
+      "timeZone": "Europe/London",
+      "rounds": [
+        7,
+        8,
+        9
+      ],
+      "submissionOpensAt": null,
+      "submissionCutoffAt": "2027-05-29T14:00:00+01:00",
+      "frozenActiveGridSize": null,
+      "frozenCategoryFieldSizes": null
+    },
+    {
+      "id": "event_04",
+      "eventNumber": 4,
+      "name": "Oulton Park",
+      "startDate": "2027-06-12",
+      "endDate": "2027-06-13",
+      "timeZone": "Europe/London",
+      "rounds": [
+        10,
+        11,
+        12
+      ],
+      "submissionOpensAt": null,
+      "submissionCutoffAt": "2027-06-12T14:00:00+01:00",
+      "frozenActiveGridSize": null,
+      "frozenCategoryFieldSizes": null
+    },
+    {
+      "id": "event_05",
+      "eventNumber": 5,
+      "name": "Thruxton",
+      "startDate": "2027-07-24",
+      "endDate": "2027-07-25",
+      "timeZone": "Europe/London",
+      "rounds": [
+        13,
+        14,
+        15
+      ],
+      "submissionOpensAt": null,
+      "submissionCutoffAt": "2027-07-24T14:00:00+01:00",
+      "frozenActiveGridSize": null,
+      "frozenCategoryFieldSizes": null
+    },
+    {
+      "id": "event_06",
+      "eventNumber": 6,
+      "name": "Knockhill",
+      "startDate": "2027-08-07",
+      "endDate": "2027-08-08",
+      "timeZone": "Europe/London",
+      "rounds": [
+        16,
+        17,
+        18
+      ],
+      "submissionOpensAt": null,
+      "submissionCutoffAt": "2027-08-07T14:00:00+01:00",
+      "frozenActiveGridSize": null,
+      "frozenCategoryFieldSizes": null
+    },
+    {
+      "id": "event_07",
+      "eventNumber": 7,
+      "name": "Croft",
+      "startDate": "2027-08-14",
+      "endDate": "2027-08-15",
+      "timeZone": "Europe/London",
+      "rounds": [
+        19,
+        20,
+        21
+      ],
+      "submissionOpensAt": null,
+      "submissionCutoffAt": "2027-08-14T14:00:00+01:00",
+      "frozenActiveGridSize": null,
+      "frozenCategoryFieldSizes": null
+    },
+    {
+      "id": "event_08",
+      "eventNumber": 8,
+      "name": "Donington Park GP",
+      "startDate": "2027-09-11",
+      "endDate": "2027-09-12",
+      "timeZone": "Europe/London",
+      "rounds": [
+        22,
+        23,
+        24
+      ],
+      "submissionOpensAt": null,
+      "submissionCutoffAt": "2027-09-11T14:00:00+01:00",
+      "frozenActiveGridSize": null,
+      "frozenCategoryFieldSizes": null
+    },
+    {
+      "id": "event_09",
+      "eventNumber": 9,
+      "name": "Silverstone",
+      "startDate": "2027-09-25",
+      "endDate": "2027-09-26",
+      "timeZone": "Europe/London",
+      "rounds": [
+        25,
+        26,
+        27
+      ],
+      "submissionOpensAt": null,
+      "submissionCutoffAt": "2027-09-25T14:00:00+01:00",
+      "frozenActiveGridSize": null,
+      "frozenCategoryFieldSizes": null
+    },
+    {
+      "id": "event_10",
+      "eventNumber": 10,
+      "name": "Brands Hatch GP",
+      "startDate": "2027-10-09",
+      "endDate": "2027-10-10",
+      "timeZone": "Europe/London",
+      "rounds": [
+        28,
+        29,
+        30
+      ],
+      "submissionOpensAt": null,
+      "submissionCutoffAt": "2027-10-09T14:00:00+01:00",
+      "frozenActiveGridSize": null,
+      "frozenCategoryFieldSizes": null
+    }
+  ]
 }

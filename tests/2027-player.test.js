@@ -18,7 +18,7 @@ describe('2027 player preview', () => {
     assert.equal(doc.getElementById('home-points').textContent,'0');
     assert.equal(doc.getElementById('home-entry-status').textContent,'Not open');
     assert.match(doc.getElementById('home-timing').textContent,/still being agreed/);
-    assert.equal(doc.querySelectorAll('script[src*="firebase"]').length, 0);
+    assert.equal(doc.querySelectorAll('script[src*="firebasejs"],script[src*="compat"]').length, 0);
   });
   it('navigates among pages and falls back safely for unknown routes', () => {
     dom = page('#history'); const w = dom.window, doc = w.document;

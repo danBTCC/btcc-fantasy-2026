@@ -78,7 +78,7 @@ describe('2027 results experience', () => {
     assert.equal(doc.getElementById('championship-changes').open,false);
     assert.equal(doc.querySelectorAll('#category-changes a').length,9);
     assert.equal(doc.querySelectorAll('#team-change a').length,1);
-    const wing=doc.querySelector('[aria-label="View Qualifying standings"]');
+    const wing=doc.querySelector('[aria-label="View Race To Pole (R2P) standings"]');
     assert.match(wing.textContent,/42 pts/); assert.match(wing.textContent,/6th/); assert.match(wing.textContent,/↓ 2/);
     assert.match(wing.href,/category=qualifying/); assert.match(wing.href,/example-thruxton/);
     assert.match(doc.getElementById('pot-peek-title').textContent,/£2.50/);
@@ -94,7 +94,7 @@ describe('2027 results experience', () => {
     assert.match(doc.getElementById('result-finish-note').textContent,/Matched your best/);
     const select=doc.getElementById('result-event');select.value='example-oulton';select.dispatchEvent(new w.Event('change'));
     assert.match(doc.getElementById('result-finish-note').textContent,/Your best result/);
-    assert.equal(doc.getElementById('result-champ-card-points').textContent,'592');
+    assert.equal(doc.getElementById('result-champ-card-points').textContent,'420');
   });
   it('does not claim a personal best without earlier history', () => {
     const w=load(data=>{ data.priorEventFinishes=[]; data.events=data.events.filter(event=>event.id!=='example-oulton'); }),doc=w.document;

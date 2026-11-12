@@ -1,0 +1,18 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom');
+const {eventOne}=require('../season-2027/selection-model');
+describe('Account-connected Paddock states',()=>{
+ let dom;afterEach(()=>dom?.window.close());
+ async function load({entry=null,locked=false,open=true,error=null,serverNow='2027-04-10T12:00:00Z'}={}){
+ dom=new JSDOM(fs.readFileSync('season-2027/index.html','utf8'),{url:'http://localhost/season-2027/index.html?backend=emulator#home',runScripts:'outside-only'});const w=dom.window;let listener;
+ const session={subscribe(fn){listener=fn;queueMicrotask(()=>fn({status:'ready',user:{uid:'p',name:'Local Alex'},player:{displayName:'Local Alex',points:{overall:0}}}));return()=>{};},async getIdToken(){return 'test-token';}};
+ w.BTCC2027Connection=Promise.resolve({session});w.fetch=async(url,options)=>{assert.equal(url,'/api/2027/event1-entry');assert.equal(options.headers.Authorization,'Bearer test-token');return {ok:!error,json:async()=>error?{error}:{entry,locked,open,serverNow,event:{name:'Donington Park',submissionCutoffAt:'2027-04-10T13:00:00Z'},context:eventOne().demo}};};
+ w.eval(fs.readFileSync('season-2027/dashboard.js','utf8'));w.eval(fs.readFileSync('season-2027/dashboard-connected.js','utf8'));await new Promise(resolve=>setImmediate(resolve));return {w,d:w.document,emit:state=>listener(state)};
+ }
+ const entry={ids:['ash-sutton','tom-ingram','dan-cammish'],sldDriverId:'ash-sutton',spentPence:906,predictedPoints:180};
+ it('shows picks needed from an empty server entry and hides scenario controls',async()=>{const {d}=await load();assert.equal(d.getElementById('home-entry-status').textContent,'Picks needed');assert.equal(d.querySelector('.dashboard-preview').hidden,true);assert.equal(d.getElementById('welcome').textContent,'Donington Park is calling.');assert.match(d.getElementById('home-primary').href,/backend=emulator/);assert.equal(d.getElementById('home-points').textContent,'0');});
+ it('shows saved drivers and SLD, then clears private entry on sign-out',async()=>{const {d,emit}=await load({entry});assert.equal(d.getElementById('home-entry-status').textContent,'Submitted');assert.equal(d.querySelectorAll('#home-entry-body .home-pick-row').length,3);assert.match(d.getElementById('home-entry-body').textContent,/£9.06/);assert.equal(d.getElementById('home-sld-status').textContent,'Ash Sutton');emit({status:'signed-out',user:null});assert.equal(d.getElementById('home-entry-status').textContent,'Sign in');assert.equal(d.querySelectorAll('#home-entry-body .home-pick-row').length,0);assert.doesNotMatch(d.getElementById('home-sld-status').textContent,/Ash/);});
+ it('locks from server time and distinguishes a missed entry',async()=>{const {d}=await load({serverNow:'2027-04-10T13:00:00Z'});assert.equal(d.getElementById('home-entry-status').textContent,'Locked');assert.match(d.getElementById('home-lead').textContent,/No entry was submitted/);});
+ it('keeps a submitted entry visible when locked',async()=>{const {d}=await load({entry,locked:true,open:false});assert.equal(d.getElementById('home-entry-status').textContent,'Locked');assert.equal(d.querySelectorAll('#home-entry-body .home-pick-row').length,3);assert.match(d.getElementById('home-primary').textContent,/locked entry/);});
+ it('shows unavailable rather than a false missing entry if loading fails',async()=>{const {d}=await load({error:'Local service unavailable'});assert.equal(d.getElementById('home-entry-status').textContent,'Unavailable');assert.match(d.getElementById('home-lead').textContent,/Local service unavailable/);});
+ it('handles the before-opening state',async()=>{const {d}=await load({open:false});assert.equal(d.getElementById('home-entry-status').textContent,'Not open');});
+});

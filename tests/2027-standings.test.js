@@ -35,12 +35,12 @@ describe('2027 standings experience',()=>{
   assert.match(w.location.search,/event=example-thruxton/);assert.match(w.location.search,/category=teams/);
   assert.equal(doc.getElementById('standing-points').textContent,'1240');
  });
- it('includes Qualifying and Forever Forward with no Wingfoot label',()=>{
+ it('includes Race To Pole (R2P) and Forever Forward with no Wingfoot label',()=>{
   const w=load('?category=foreverforward'),doc=w.document;
   assert.equal(doc.getElementById('detail-title').textContent,'Forever Forward');
   assert.equal(doc.getElementById('standing-points').textContent,'125');
   assert.equal(doc.getElementById('standing-position').textContent,'5th');
-  assert.match(doc.getElementById('detail-category').textContent,/Qualifying/);
+  assert.match(doc.getElementById('detail-category').textContent,/Race To Pole \(R2P\)/);
   assert.doesNotMatch(doc.getElementById('detail-category').textContent,/Wingfoot/);
  });
  it('clears old standings when an unscored event is selected',()=>{

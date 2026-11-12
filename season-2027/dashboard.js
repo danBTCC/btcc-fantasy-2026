@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  if(new URLSearchParams(location.search).get('backend')==='emulator')return;
   const $=id=>document.getElementById(id), source=window.BTCCResultsExample, selection=window.BTCCSelectionExample;
   const scored=source?.events.filter(event=>event.status==='scored').sort((a,b)=>b.number-a.number)[0];
   if(!scored||!selection){$('home-lead').textContent='This dashboard example could not be loaded. Reload to try again.';return;}

@@ -19,7 +19,7 @@ describe('2027 setup workshop', () => {
   afterEach(() => dom?.window.close());
   it('saves pounds as pence, keeps undecided values null and reloads them', async () => {
     dom = await page(); const w = dom.window;
-    w.document.getElementById('budget').value = '10.50'; submit(w, 'settings');
+    w.document.getElementById('budget').value = '10.50'; w.document.getElementById('boost').value = ''; submit(w, 'settings');
     const saved = JSON.parse(w.localStorage.getItem('btcc:2027:setup-draft:v1'));
     assert.equal(saved.startingValues.playerBudgetPence, 1050);
     assert.equal(saved.startingValues.playerBoostPence, null);

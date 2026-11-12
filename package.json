@@ -6,7 +6,9 @@
   "scripts": {
     "test": "npm run test:rules && npm run test:questionnaire",
     "test:rules": "firebase emulators:exec --only firestore --project btcc-fantasy-2026-rules-test \"mocha tests/firestore.rules.test.js\"",
-    "test:questionnaire": "mocha tests/questionnaire-*.test.js tests/player-vote-*.test.js tests/existing-site-regression.test.js"
+    "test:questionnaire": "mocha tests/questionnaire-*.test.js tests/player-vote-*.test.js tests/existing-site-regression.test.js",
+    "test:2027": "mocha tests/2027-*.test.js tests/season-foundation.test.js tests/existing-site-regression.test.js",
+    "test:2027:emulator": "firebase emulators:exec --config firebase.2027-emulators.json --only auth,firestore --project demo-btcc-2027 \"mocha tests/2027-firebase-emulator.test.js\""
   },
   "repository": {
     "type": "git",

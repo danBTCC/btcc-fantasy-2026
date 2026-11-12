@@ -9,7 +9,7 @@
     document.querySelectorAll('nav a').forEach(link => {
       if (link.dataset.page === (page === 'event-history' ? 'history' : page)) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
     });
-    document.title = `${{ home: 'My 2027 Season', history: '2026 Driver History', calendar: '2027 Calendar', 'event-history': '2026 Event Stats' }[page]} · BTCC Fantasy`;
+    document.title = `${{ home: 'The Paddock', history: '2026 Driver History', calendar: '2027 Calendar', 'event-history': '2026 Event Stats' }[page]} · BTCC Fantasy`;
   }
   function renderHistory() {
     const body = $('history-rows'); body.replaceChildren();
