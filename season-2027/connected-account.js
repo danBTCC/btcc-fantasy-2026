@@ -4,7 +4,7 @@
   const $=id=>document.getElementById(id),make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el;};
   let session=null;
   const accountPage=Boolean($('account-page'));
-  const note=document.querySelector('.preview-note');if(note){note.replaceChildren(make('strong','LOCAL FIREBASE TEST'),make('span',/\/(index|selection)\.html$/.test(location.pathname)?'Account entry connected · Other destinations retain labelled examples':'Auth + 2027 record connection · Other page content remains fictional'));}
+  const note=document.querySelector('.preview-note');if(note){note.replaceChildren(make('strong','LOCAL FIREBASE TEST'),make('span',/\/(index|selection|results)\.html$/.test(location.pathname)?'Account entry connected · Other destinations retain labelled examples':'Auth + 2027 record connection · Other page content remains fictional'));}
   const message=text=>{if($('account-message'))$('account-message').textContent=text;};
   function path(file){const url=new URL(file,location.href);url.searchParams.set('backend','emulator');return url.pathname.split('/').pop()+url.search+url.hash;}
   document.addEventListener('click',event=>{const link=event.target.closest('a[href]');if(!link)return;const url=new URL(link.href,location.href);if(url.origin===location.origin&&url.pathname.startsWith('/season-2027/')&&url.pathname.endsWith('.html')&&!url.pathname.endsWith('/setup.html')){url.searchParams.set('backend','emulator');link.href=url.href;}});

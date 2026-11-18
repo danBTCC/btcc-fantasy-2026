@@ -99,3 +99,35 @@ npx firebase emulators:start --config firebase.2027-emulators.json --only auth,f
 ```
 
 Then start the entry-enabled preview with the environment variables documented above. Do not import this fixture export into a production project. Owner review of Admin draft save/reload remains pending.
+
+## Example validation and publication — 18 November 2026
+
+Continue with the dedicated local Admin account and the same connected Admin URL. In step 3, save current edits; in step 5 select **Validate and review example**. It validates the saved revision on the server and lists missing sources/grids or invalid results. Nothing is published by review or draft saving.
+
+For this fictional fixture only, step 3's **Fictional test inputs** disclosure can explicitly set the three starting grids from the example driver order and fill blank source links with example.test references. It does not alter race statuses/finishes/FL, and it is not official-source verification. Save again before review. This is useful for the previously saved DSQ test without typing all 66 starting positions manually.
+
+After validation passes, the dialog shows the saved revision, recalculated Overall player totals, scope and FL notices. **Confirm publish example revision …** saves only an isolated example snapshot, all scoring outputs and frozen inputs with author/time/revision metadata. It writes the latest example pointer plus immutable per-revision history, under `seasons/2027/example_publications/example-thruxton`; it never adds fictional points into account or actual championship tables. The page displays the published example revision afterward; a later reload can read that metadata. Repeated confirmation cannot double-count or republish the same snapshot; saved edits require a new review. Missing FL awards are reported rather than fabricated.
+
+Endpoint `/api/2027/admin/publication` uses the existing loopback-only token/current-claim checks. Publication is a transaction over the saved draft, reviewed digest and latest example pointer; historical snapshots cannot be overwritten through it. Authentication loss clears review and prevents confirmation. Actual event cutoff snapshots, real entry/result linkage, player-facing published-result reads and production deployment remain future work.
+
+Automated review/publication checks pass. The Firestore concurrency test uses a fresh randomly named demo project with create-only fixture records and no cleanup deletions, to avoid touching existing local test data. Owner approval of the review/publish experience is pending.
+
+## Viewing the published example — 18 November 2026
+
+Use either local player or Admin login and open `results.html?backend=emulator`. The page reads the saved publication via `/api/2027/published-results` (GET only, authenticated). Choose the explicitly fictional player and championship to view published totals, picks and session breakdowns. Alex in this fixture is not the signed-in Alex Local Test player identity. No actual season ranking, Pot award or account point change is inferred from it.
+
+The Paddock at `index.html?backend=emulator#home` includes a published-results card and link. Its Donington account entry status remains independent of fictional Thruxton results. The shared read feed refreshes on focus, pageshow, visibility and every 15 seconds while visible. Unchanged revisions do not rebuild expanded result rows. Only a new explicit Admin publication changes these views; a saved draft alone does not.
+
+The read endpoint strips raw draft/source/publisher metadata. Publication absence remains not published, loading failures remain unavailable, and sign-out clears result content. FF driver contributions for earlier snapshots come from their published starting/finishing/status inputs; all displayed player totals use saved publication outputs. Real-event linkage and cumulative player-facing standings remain future work.
+
+## Latest private checkpoint — 18 November 2026
+
+Tonight's Auth/Firestore emulator state was exported to `backups/private/2027-local-emulators-2026-11-18-checkpoint`, preserving the latest tested DSQs, saved draft and published snapshots. This is the latest restore point; the 12 November export remains separately available. Both are ignored by Git.
+
+When the local emulators are stopped, restore the latest checkpoint with:
+
+```sh
+npx firebase emulators:start --config firebase.2027-emulators.json --only auth,firestore --project demo-btcc-2027 --import backups/private/2027-local-emulators-2026-11-18-checkpoint
+```
+
+Do not start another instance on occupied ports or import into production. Resume work with the connected Standings page; Admin and published Results/Paddock journeys have now been checked by the owner.

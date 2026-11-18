@@ -34,7 +34,7 @@ function createEntryService({db,now=()=>Date.now()}){
 }
 function createLocalHandler(){
  if(process.env.FIRESTORE_EMULATOR_HOST!=='127.0.0.1:8085'||process.env.FIREBASE_AUTH_EMULATOR_HOST!=='127.0.0.1:9099')throw Error('Entry service requires the isolated 2027 emulators.');
- const admin=require('firebase-admin'),app=admin.initializeApp({projectId:'demo-btcc-2027'},'local-entry-server'),service=createEntryService({db:app.firestore()}),resultsService=require('./2027-results-service').createResultsService({db:app.firestore()});
+ const admin=require('firebase-admin'),app=admin.initializeApp({projectId:'demo-btcc-2027'},'local-entry-server'),service=createEntryService({db:app.firestore()}),resultsService=require('./2027-results-service').createResultsService({db:app.firestore()}),publicationService=require('./2027-publication-service').createPublicationService({db:app.firestore()}),publishedResults=require('./2027-published-results-service').createPublishedResultsService({db:app.firestore()});
  return async(req,res)=>{
   res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type','application/json');
   try{
@@ -47,8 +47,9 @@ function createLocalHandler(){
    if(req.headers.origin&&req.headers.origin!==`http://${req.headers.host}`)fail(403,'Origin rejected.');
    const token=(req.headers.authorization||'').match(/^Bearer (.+)$/)?.[1];if(!token)fail(401,'Sign in required.');
    let identity;try{identity=await app.auth().verifyIdToken(token);const user=await app.auth().getUser(identity.uid);if(user.disabled)fail(401,'Account disabled.');identity.admin=identity.admin===true&&user.customClaims?.admin===true;}catch{fail(401,'Sign in required.');}
+   if(new URL(req.url,'http://localhost').pathname==='/api/2027/published-results'){if(req.method!=='GET')fail(405,'Published results are read-only.');res.end(JSON.stringify(await publishedResults()));return;}
    let payload;if(req.method==='POST'){let body='';for await(const chunk of req){body+=chunk;if(body.length>(req.url.startsWith('/api/2027/admin/')?131072:8192))fail(413,'Entry is too large.');}try{payload=JSON.parse(body);}catch{fail(400,'Invalid JSON entry.');}}
-   const result=req.url.startsWith('/api/2027/admin/results-draft')?await resultsService(identity,payload):await service(identity.uid,payload);
+   const result=req.url.startsWith('/api/2027/admin/publication')?await publicationService(identity,payload):req.url.startsWith('/api/2027/admin/results-draft')?await resultsService(identity,payload):await service(identity.uid,payload);
    res.end(JSON.stringify(result));
   }catch(error){res.statusCode=error.status||503;res.end(JSON.stringify({error:error.status?error.message:'Local entry service unavailable. Check the emulators and season setup.'}));}
  };

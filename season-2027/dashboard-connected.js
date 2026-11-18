@@ -3,7 +3,7 @@
  if(new URLSearchParams(location.search).get('backend')!=='emulator')return;
  const $=id=>document.getElementById(id),node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el;};
  const garage='selection.html?event=1&backend=emulator',signIn='account.html?backend=emulator',money=value=>Number.isFinite(value)?`£${(value/100).toFixed(2)}`:'Unavailable';
- let session=null,account=null,data=null,generation=0,loading=false,timer=null,receivedAt=0;
+ let session=null,account=null,data=null,generation=0,loading=false,timer=null,receivedAt=0,publishedSnapshot=null;
  const setLink=(id,text,href)=>{$(id).textContent=text;$(id).href=href;};
  document.querySelector('.dashboard-preview').hidden=true;
  $('home-history-card').hidden=true;
@@ -40,6 +40,7 @@
   if(entry){for(const id of entry.ids){const driver=data.context.drivers.find(row=>row.id===id),row=node('div',null,'home-pick-row');row.append(node('span',driver?.name||'Saved driver'),node('small',id===entry.sldDriverId?'SLD':'Driver'));$('home-entry-body').append(row);}const predicted=entry.predictedPoints===null?'Unavailable':entry.predictedPoints;$('home-entry-body').append(node('p',`${money(entry.spentPence)} spent · ${predicted} Predicted Points`,'home-pick-total'));}
   else $('home-entry-body').append(node('h3',locked?'No saved entry.':'The grid is yours to build.'),node('p',locked?'The submission deadline has passed.':'Event 1 has no tiers. Choose 3–6 drivers within your available budget.'));
   setLink('home-entry-link',entry?'Open your account entry →':'Open My Garage →',garage);$('home-entry-disclaimer').textContent='Loaded from your local Firebase account. Fixture drivers/prices are illustrative; this is not production.';
+  if(publishedSnapshot)setLink('home-secondary','Published example results →','results.html?backend=emulator&event='+encodeURIComponent(publishedSnapshot.id));
   const sld=entry?.sldDriverId;$('home-sld-status').textContent=sld?(data.context.drivers.find(driver=>driver.id===sld)?.name||'Saved SLD'):locked?'No SLD selected':'Optional at Event 1';$('home-sld-note').textContent=locked?'The Event 1 saved choice is locked, including no SLD.':sld?'Included in your saved team, budget and driver count.':'Choose one or none when saving your Event 1 entry.';
  }
  async function refresh(){
@@ -49,6 +50,16 @@
   catch(error){if(revision===generation){data=null;render('error',error.message);}}
   finally{loading=false;}
  }
+ const publishedCard=node('section',null,'home-published-results');publishedCard.hidden=true;publishedCard.setAttribute('aria-live','polite');document.querySelector('.home-metrics').after(publishedCard);
+ if(window.BTCCPublishedFeed)window.BTCCPublishedFeed.start(state=>{
+  if(state.status==='ready'&&publishedSnapshot?.id===state.publication.id&&publishedSnapshot?.revision===state.publication.revision&&!publishedCard.hidden)return;
+  publishedSnapshot=state.publication||null;
+  publishedCard.replaceChildren();publishedCard.hidden=state.status==='signed-out'||state.status==='loading';
+  if(state.status==='ready'){
+   const published=state.publication,copy=node('div');copy.append(node('p','PUBLISHED LOCAL EXAMPLE','eyebrow'),node('h2',`${published.name} results are ready.`),node('p',`Published revision ${published.revision}. View the saved driver/player totals and every championship. Fictional Thruxton results are separate from your Donington account entry.`));const link=node('a','View published example results →','button secondary');link.href='results.html?backend=emulator&event='+encodeURIComponent(published.id);publishedCard.append(copy,link);$('home-secondary').href=link.href;$('home-secondary').textContent='Published example results →';
+  }else if(state.status==='empty')publishedCard.append(node('p','No example results published yet. Saved drafts stay in Admin.'));
+  else if(state.status==='error')publishedCard.append(node('p','Published results are temporarily unavailable. Your entry status is shown separately.'));
+ });
  render('loading');
  window.BTCC2027Connection.then(connection=>{session=connection.session;session.subscribe(state=>{generation++;account=state;data=null;render(state.status==='ready'?'loading':state.status,state.status==='signed-out'?'Sign in to see whether your entry is needed, submitted or locked.':state.status==='ready'?'Loading your event and saved entry.':'Your 2027 account is not ready.');if(state.status==='ready')refresh();});
   timer=setInterval(()=>{if(data)render();},1000);const poll=setInterval(refresh,15000);window.addEventListener('pageshow',refresh);window.addEventListener('focus',refresh);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});

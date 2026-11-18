@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  if(new URLSearchParams(location.search).get('backend')==='emulator')return;
   const $ = id => document.getElementById(id), data = window.BTCCResultsExample;
   if (!data?.events?.length) { $('result-notice').textContent = 'Results are unavailable. Please reload to try again.'; document.querySelectorAll('.results-view').forEach(el => el.hidden = true); return; }
   const sum = values => values.reduce((a, b) => a + b, 0);

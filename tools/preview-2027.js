@@ -57,6 +57,8 @@ const files = {
   '/season-2027/results-detail.js': ['season-2027/results-detail.js', 'text/javascript'],
   '/season-2027/results.html': ['season-2027/results.html', 'text/html'],
   '/season-2027/results.css': ['season-2027/results.css', 'text/css'],
+  '/season-2027/publication-client.js': ['season-2027/publication-client.js', 'text/javascript'],
+  '/season-2027/results-connected.js': ['season-2027/results-connected.js', 'text/javascript'],
   '/season-2027/results.js': ['season-2027/results.js', 'text/javascript'],
   '/season-2027/results-data.js': ['season-2027/results-data.js', 'text/javascript'],
   '/season-2027/mobile.html': ['season-2027/mobile.html', 'text/html'],
@@ -85,7 +87,7 @@ if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Inv
 http.createServer((req, res) => {
   const pathname = new URL(req.url, 'http://localhost').pathname;
   if(pathname==='/api/2027/clock'&&req.method==='GET'){if(entryHandler){entryHandler(req,res);return;}res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({serverNow:new Date().toISOString()}));return;}
-  if(pathname==='/api/2027/event1-entry'||pathname==='/api/2027/admin/results-draft'){if(entryHandler){entryHandler(req,res);return;}res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Local account entry service is not running.'}));return;}
+  if(pathname==='/api/2027/event1-entry'||pathname==='/api/2027/admin/results-draft'||pathname==='/api/2027/admin/publication'||pathname==='/api/2027/published-results'){if(entryHandler){entryHandler(req,res);return;}res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Local account entry service is not running.'}));return;}
   if (pathname === '/') { res.writeHead(302, { Location: '/season-2027/index.html' }); res.end(); return; }
   const entry = files[pathname];
   if (!entry || !['GET', 'HEAD'].includes(req.method)) { res.writeHead(404); res.end('Not found'); return; }

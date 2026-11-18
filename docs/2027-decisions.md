@@ -587,3 +587,47 @@ Verified 151 local tests, including service permission/schema/revision checks an
 ### Session parked — 12 November 2026
 
 Owner asked to save everything and stop for the night. D54 Admin draft save/reload awaits the owner's test next session. Automated checks are not a substitute for that pending review. Save a local Git checkpoint; no push or deployment requested.
+
+### D54 owner verification — Admin draft survives sign-out/sign-in
+
+**18 November 2026:** owner changed Ash Sutton to DSQ in Race 3, observed Alex's preview total change from 222 to 201, saved the draft, signed out and back in, and confirmed both Ash's Race 3 DSQ and Alex's recalculated 201 remained. This verifies the reviewed local shared-results draft save/reload journey and recalculation from persisted inputs. Admin draft review is approved; no results have been published by that save. Next slice is validation/review and explicit local publication, with fictional test data kept separate from the actual 2027 season.
+
+## D55 — Server validation/review and isolated example publication
+
+**18 November 2026:** owner authorised proceeding after verifying Admin save/reload (Ash Race 3 DSQ, Alex 201). Connect step 5 review to the saved server draft/revision. Require valid HTTP(S) source links for four sessions, complete frozen roster/category inputs, valid classifications/FL and nonmissing comparable FF grids; reject duplicate recorded starting positions. Show validation issues and FL notices. Saving unfinished work remains allowed separately.
+
+Only a valid saved revision gets an explicit Confirm publish example action. Server recomputes Overall, seven standalone tables and FF, verifies a digest of the reviewed saved record, rechecks permissions/revision/validation, and transactionally stores a published-example snapshot plus per-revision history under seasons/2027/example_publications/example-thruxton. No actual event results, standings, account points/budgets/values or Pot data are modified. Repeating/concurrent confirmation is idempotent; existing history is not overwritten. Auth loss closes/clears review; editing invalidates client confirmation. Unsaved edits must be saved before review.
+
+Add clearly labelled fictional starting-grid and source-link helpers inside step 3 to make local review practical; they require explicit clicks, preserve finish/status/FL inputs, and do not verify official sources. This does not permit actual 2027 publication from a fictional fixture. A separate real-event publisher/player results integration remains future work.
+
+Verified pure/UI checks for blocked incomplete drafts, no review writes, explicit publication, stale review rejection, standalone/FF snapshot content and unchanged player data. Real transaction test passed in a uniquely named create-only emulator project; no existing local fixture data was deleted. The running user's saved draft was only reviewed, not published or overwritten during setup.
+
+### D55 owner verification — incomplete-input review and successful revalidation
+
+**18 November 2026:** owner left official result source links and FL inputs blank, observed validation report missing information, then completed the inputs, saved and successfully ran Validate and review example again. Record the validation/review journey as checked. Required source links block publication; unawarded FL categories are currently notices, not blockers by themselves. Owner has not yet explicitly confirmed pressing the final publish button or reloading published metadata; do not record publication as verified from this report.
+
+### D55 owner verification — published example survives refresh
+
+**18 November 2026:** owner confirmed the review displayed “This revision is already published” and that publication remained after refreshing. This completes owner verification of the local example validation/review/explicit-publication persistence journey, including recognition of an already-published revision. Approval applies to the isolated fictional snapshot only; actual season publication and player-facing published-result integration remain unbuilt.
+
+## D56 — Published snapshot reads in Results and The Paddock
+
+**18 November 2026:** owner requested connecting the approved local publication to player-facing views. Add a read-only authenticated endpoint for only seasons/2027/example_publications/example-thruxton. Expose published scores, fixture driver/player data and revision/time, not the raw draft, source links or publisher identity. Never read result_drafts as a fallback. Older published snapshots' driver FF contributions are derived only from their immutable published race inputs; no current draft/account data is used.
+
+In connected Results, show the published example revision with Overall, seven standalone categories and FF; personal fixture selection is explicitly labelled fictional and defaults to fixture Alex, never mapped to the signed-in Alex Local Test UID/name. Expand player/driver session breakdowns from the snapshot. Do not invent cumulative championship standings or Pot winnings. Preserve ordinary design-preview mode separately.
+
+Paddock shows a compact published-example card/link while retaining the signed-in player's Donington Event 1 entry state and own stored points. It must not pretend the fictional Thruxton publication scores that Donington entry. Both views refresh on return/focus/visibility and periodic polling; unchanged revisions preserve expanded Results rows. Sign-out clears the displayed result data; empty/error states do not substitute fixtures or unpublished drafts.
+
+Verified model/UI/feed checks including snapshot-only reads, metadata filtering, source separation, revision updates, preserved expanded rows, account/data isolation and stale in-flight responses after sign-out. Live local HTTP check: ordinary player login can read published revision 4, fictional Alex 205 and Ash Race 3 DSQ; anonymous requests and POST writes denied. The latest published points include the owner's subsequent input changes; they are read directly, not hardcoded to the earlier 201 draft check. No production or actual account points/standings changed.
+
+### D56 owner visibility check
+
+**18 November 2026:** owner confirmed they can see the connected published Results view and Paddock card. Record visibility as checked. Automatic refresh after a further publication has not yet been explicitly verified by the owner; do not infer that broader test from this acknowledgement.
+
+### D56 owner verification — Admin-to-player published update
+
+**18 November 2026:** owner signed out of Alex, signed in as Admin, changed Ash Sutton to DSQ for R2P and all three races, and observed fictional Alex's total become 151. After running validation again and switching back to Alex, all changes appeared correctly in the connected player-facing views. Record the end-to-end Admin-to-player published update journey as passed. The reported sequence confirms the updated published result was visible; do not infer changes to actual Donington account points or any production data. The fixture player and account identity remain separate.
+
+### Session saved — 18 November 2026
+
+Owner requested saving progress after successful Admin-to-player published-result testing. Record D54–D56 owner checks as completed, save code/docs in a local Git checkpoint, and export current isolated emulator state privately. Resume with Standings integration; no further build work, push or deployment requested this turn.
