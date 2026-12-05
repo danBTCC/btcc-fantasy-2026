@@ -1,0 +1,3 @@
+const {fixture}=require('./2027-engine-db');
+function setup(){const f=fixture();for(let i=1;i<=15;i++)f.records.set('seasons/2027/drivers/d'+i,{season:2027,name:'Driver '+i,confirmationStatus:'confirmed',basePricePence:100,categories:['M']});f.records.set('seasons/2027/players/p',{season:2027,uid:'p',displayName:'Player',enrolmentStatus:'confirmed',budgetPence:1000,boostPence:0});f.records.set('seasons/2027/players/example-returning-player',{season:2027,uid:'example-returning-player',displayName:'Alex Local Test',enrolmentStatus:'confirmed',budgetPence:1000,boostPence:0});return f;}
+module.exports={setup};

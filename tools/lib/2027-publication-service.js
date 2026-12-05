@@ -2,9 +2,9 @@ const {createHash}=require('node:crypto');
 const {validate}=require('./2027-results-service');
 const overall=require('../../season-2027/overall-scoring'),standalone=require('../../season-2027/standalone-scoring'),gameplay=require('../../season-2027/gameplay-model');
 function fail(status,message){const error=new Error(message);error.status=status;throw error;}
-function prepare(record){
+function prepare(record,expectedFixture){
  const errors=[],warnings=[];let results=null;
- try{validate(record.draft);}catch(error){return {errors:[error.message],warnings,results};}
+ try{validate(record.draft,expectedFixture);}catch(error){return {errors:[error.message],warnings,results};}
  const draft=record.draft;
  for(const [i,source]of draft.sources.entries()){try{const url=new URL(source);if(!['http:','https:'].includes(url.protocol)||!url.hostname)throw Error();}catch{errors.push(`Add a valid result source link for ${i===0?'R2P':`Race ${i}`}.`);}}
  for(let i=0;i<3;i++){

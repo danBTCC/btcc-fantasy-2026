@@ -103,3 +103,7 @@ The [2027 Pot specification](2027-pit-stop-pot.md) supersedes earlier “figures
 [Calibration specification](2027-driver-value-engine.md): preserve the 2026 formula, 10% transfer rate and £0.10 minimum base value. Update the 2027 PPV lookup only, using the event's frozen active grid size. PPV = three dynamic race pools + 70 R2P + 12 field-wide FL points. TDV excludes pricing modifiers and remains the sum of actual base values; £1.90 per driver is the approximate starting target. Config saved; 2027 execution wiring is not yet built. The 2026 engine remains unchanged.
 
 The local selection model now applies a saved SLD’s +5% base premium, additive Elite/Underdog adjustments, normal team/tier counting and repetition exemption. See D48. Server-side submission persistence and enforcement remain to be wired.
+
+### Team of the Weekend scoring and membership — confirmed 22 November 2026
+
+Winner is the team with the highest combined Overall fantasy weekend points from its members, using team membership frozen at that event's submission cutoff. Every tied winner receives the full +5 team points, and every member of those frozen winning teams receives the full 5p for the next event only. Members' individual Overall points do not receive the team +5. Local step 6 now previews this calculation against fictional frozen memberships; real cutoff snapshot creation and applying awards remain to be built.

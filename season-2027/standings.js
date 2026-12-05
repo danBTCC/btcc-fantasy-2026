@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  if(new URLSearchParams(location.search).get('backend')==='emulator')return;
   const $=id=>document.getElementById(id), source=window.BTCCResultsExample, params=new URLSearchParams(location.search);
   const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el;};
   const ordinal=n=>`${n}${n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th')}`;

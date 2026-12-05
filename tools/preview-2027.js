@@ -28,6 +28,14 @@ const files = {
   '/season-2027/standalone-scoring.js': ['season-2027/standalone-scoring.js', 'text/javascript'],
   '/season-2027/overall-scoring.js': ['season-2027/overall-scoring.js', 'text/javascript'],
   '/season-2027/results-draft-fixture.js': ['season-2027/results-draft-fixture.js', 'text/javascript'],
+  '/season-2027/result-entry-checks.js': ['season-2027/result-entry-checks.js', 'text/javascript'],
+  '/season-2027/season-players-admin.js': ['season-2027/season-players-admin.js', 'text/javascript'],
+  '/season-2027/season-drivers-admin.js': ['season-2027/season-drivers-admin.js', 'text/javascript'],
+  '/season-2027/event-preparation.js': ['season-2027/event-preparation.js', 'text/javascript'],
+  '/season-2027/frozen-results.js': ['season-2027/frozen-results.js', 'text/javascript'],
+  '/season-2027/frozen-run-actions.js': ['season-2027/frozen-run-actions.js', 'text/javascript'],
+  '/season-2027/cutoff-preview.js': ['season-2027/cutoff-preview.js', 'text/javascript'],
+  '/season-2027/next-event-preview.js': ['season-2027/next-event-preview.js', 'text/javascript'],
   '/season-2027/admin-forward.js': ['season-2027/admin-forward.js', 'text/javascript'],
   '/season-2027/admin.js': ['season-2027/admin.js', 'text/javascript'],
   '/season-2027/admin.css': ['season-2027/admin.css', 'text/css'],
@@ -50,6 +58,7 @@ const files = {
   '/season-2027/drivers.css': ['season-2027/drivers.css', 'text/css'],
   '/season-2027/pot.js': ['season-2027/pot.js', 'text/javascript'],
   '/season-2027/pot.css': ['season-2027/pot.css', 'text/css'],
+  '/season-2027/standings-connected.js': ['season-2027/standings-connected.js', 'text/javascript'],
   '/season-2027/standings.js': ['season-2027/standings.js', 'text/javascript'],
   '/season-2027/standings.css': ['season-2027/standings.css', 'text/css'],
   '/season-2027/standings.html': ['season-2027/standings.html', 'text/html'],
@@ -87,7 +96,7 @@ if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Inv
 http.createServer((req, res) => {
   const pathname = new URL(req.url, 'http://localhost').pathname;
   if(pathname==='/api/2027/clock'&&req.method==='GET'){if(entryHandler){entryHandler(req,res);return;}res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({serverNow:new Date().toISOString()}));return;}
-  if(pathname==='/api/2027/event1-entry'||pathname==='/api/2027/admin/results-draft'||pathname==='/api/2027/admin/publication'||pathname==='/api/2027/published-results'){if(entryHandler){entryHandler(req,res);return;}res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Local account entry service is not running.'}));return;}
+  if(pathname==='/api/2027/event1-entry'||pathname==='/api/2027/admin/results-draft'||pathname==='/api/2027/admin/publication'||pathname==='/api/2027/published-results'||pathname==='/api/2027/admin/checking-pack'||pathname==='/api/2027/admin/next-event'||pathname==='/api/2027/admin/engine-runs'||pathname==='/api/2027/admin/recovery'||pathname==='/api/2027/admin/cutoff-snapshot'||pathname==='/api/2027/admin/frozen-calculation'||pathname==='/api/2027/admin/frozen-results'||pathname==='/api/2027/admin/event-preparation'||pathname==='/api/2027/admin/event-participants'||pathname==='/api/2027/admin/season-drivers'||pathname==='/api/2027/admin/season-players'){if(entryHandler){entryHandler(req,res);return;}res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Local account entry service is not running.'}));return;}
   if (pathname === '/') { res.writeHead(302, { Location: '/season-2027/index.html' }); res.end(); return; }
   const entry = files[pathname];
   if (!entry || !['GET', 'HEAD'].includes(req.method)) { res.writeHead(404); res.end('Not found'); return; }

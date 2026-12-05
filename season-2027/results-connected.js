@@ -1,12 +1,13 @@
 (function(){
  'use strict';if(new URLSearchParams(location.search).get('backend')!=='emulator')return;
  const $=id=>document.getElementById(id),node=(tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el;};
- let publication=null,view='personal',category='overall',person='alex',lastKey='',lastStatus='';
+ let publication=null,view='personal',category=new URLSearchParams(location.search).get('category')||'overall',person=new URLSearchParams(location.search).get('player')||'alex',lastKey='',lastStatus='';
  const labels={overall:'Overall',qualifying:'Race To Pole (R2P)',race1:'Race 1',race2:'Race 2',race3:'Race 3',manufacturer:'Manufacturer',independent:'Independents',jacksears:'Jack Sears',foreverforward:'Forever Forward'};
+ if(!labels[category])category='overall';
  const rank=rows=>{const sorted=rows.slice().sort((a,b)=>b.total-a.total||a.id.localeCompare(b.id));return sorted.map((row,i)=>({...row,position:i&&row.total===sorted[i-1].total?sorted.findIndex(other=>other.total===row.total)+1:i+1}));};
  document.querySelector('[data-view=personal]').textContent='Example result';$('result-total').nextElementSibling.textContent='Example player weekend total';
  const heading=document.querySelector('.results-heading p:not(.eyebrow)');if(heading)heading.textContent='Published local example results. Fictional players are separate from your signed-in account.';
- const controls=node('div',null,'filters'),categoryLabel=node('label','Championship'),categorySelect=node('select'),playerLabel=node('label','Example player'),playerSelect=node('select');categorySelect.id='published-category';playerSelect.id='published-player';for(const [id,title] of Object.entries(labels)){const option=node('option',title);option.value=id;categorySelect.append(option);}categoryLabel.append(categorySelect);playerLabel.append(playerSelect);controls.append(categoryLabel,playerLabel);document.querySelector('.event-ribbon').after(controls);
+ const controls=node('div',null,'filters'),categoryLabel=node('label','Championship'),categorySelect=node('select'),playerLabel=node('label','Example player'),playerSelect=node('select');categorySelect.id='published-category';playerSelect.id='published-player';for(const [id,title] of Object.entries(labels)){const option=node('option',title);option.value=id;categorySelect.append(option);}categoryLabel.append(categorySelect);playerLabel.append(playerSelect);const standingsLink=node('a','View published event table →','text-link');standingsLink.id='published-standings-link';controls.append(categoryLabel,playerLabel,standingsLink);document.querySelector('.event-ribbon').after(controls);
  const section=$('result-picks').closest('section');section.querySelector('h2').textContent='Selected drivers · fictional entry';section.querySelector('.pill').textContent='Published example picks';section.querySelectorAll('p.fine')[1].textContent='Contributions come from the published example snapshot, not an account entry or an unsaved Admin draft.';
  document.querySelector('.championship-callout').hidden=true;document.querySelector('.pot-peek').hidden=true;
  const ffCard=$('result-champ-position').closest('article');ffCard.querySelector('p').textContent='Forever Forward';ffCard.querySelector('.prediction-inline small').textContent='Race 1 / Race 2 / Race 3';
@@ -19,6 +20,7 @@
  }
  function render(){
   if(!publication)return;
+  standingsLink.href=`standings.html?backend=emulator&event=${publication.id}&category=${category}&player=${encodeURIComponent(person)}`;
   const data=dataset(),players=rank(data.players),drivers=rank(data.drivers),me=players.find(row=>row.id===person),entry=publication.players.find(row=>row.id===person);
   $('result-venue').textContent=`${publication.name} · published example`;$('result-round').textContent=`LOCAL FICTIONAL EVENT · REVISION ${publication.revision}`;$('result-state').textContent='Published';$('result-notice').textContent=`Viewing saved revision ${publication.revision}. Example player: ${entry?.name||'unavailable'}. This does not represent your account’s championship.`;
   document.querySelectorAll('.results-view').forEach(el=>el.hidden=el.id!==`result-${view}`);document.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)));

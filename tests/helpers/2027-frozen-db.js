@@ -1,0 +1,3 @@
+const {fixture}=require('./2027-engine-db'),{buildSnapshot}=require('../../tools/lib/2027-cutoff-service'),{hash}=require('../../tools/lib/2027-checking-pack');
+function setup(){const f=fixture(),snapshot=buildSnapshot(require('../../tools/lib/2027-cutoff-fixture').create());snapshot.sourceFingerprint=hash(snapshot);f.records.set('seasons/2027/example_cutoff_snapshots/rehearsal',snapshot);f.records.set('seasons/2027/example_frozen_calculation_inputs/rehearsal',require('../../tools/lib/2027-frozen-calculation-fixture').create(snapshot));f.records.set('seasons/2027/example_frozen_ranking_inputs/rehearsal',require('../../tools/lib/2027-frozen-ranking-fixture').create(snapshot));return f;}
+module.exports={setup};

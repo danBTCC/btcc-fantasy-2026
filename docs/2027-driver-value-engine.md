@@ -40,3 +40,7 @@ Use the event cutoff-frozen grid size for the lookup, never today's active drive
 The owner reports representative 2026 replay movements were mostly identical with a largest observed difference around £0.01. These are supplied calibration findings, not an independently reproduced replay. All ten supplied PPV entries and the 70-point R2P sum were independently checked arithmetically when recorded.
 
 Rules and configuration are saved. This does not yet implement or execute the separate 2027 value engine, migrate driver prices, or run any live database calculation.
+
+### Confirmed player-budget distinction — 22 November 2026
+
+Driver values use full calculated movement with a £0.10 minimum base value, not a 10p loss cap. Player-budget movement separately caps each selected driver's negative contribution at -£0.10; positive contributions count in full. Retain the 2026 aggregate negative cap of £0.60. Example: four driver losses of £0.20 each cause a £0.40 player-budget loss. This protection is separate from the £9.70 available-budget floor. See D66; player-budget preparation implementation is still pending.

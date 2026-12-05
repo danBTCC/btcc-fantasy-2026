@@ -631,3 +631,335 @@ Verified model/UI/feed checks including snapshot-only reads, metadata filtering,
 ### Session saved — 18 November 2026
 
 Owner requested saving progress after successful Admin-to-player published-result testing. Record D54–D56 owner checks as completed, save code/docs in a local Git checkpoint, and export current isolated emulator state privately. Resume with Standings integration; no further build work, push or deployment requested this turn.
+
+## D57 — Readiness and opening-window targets
+
+**18 November 2026:** owner is comfortable with the rough remaining-build estimate and wants everything finished/ready 3–4 weeks before the season, with actual player/driver confirmations following as available. Event 1 cutoff is Saturday 10 April 2027, 14:00 Europe/London. Target software readiness is **13–20 March 2027**, using fictional data for full-season rehearsal so confirmations need not block completion. Open first submissions roughly **27 March–3 April 2027**, 1–2 weeks before the first cutoff, after confirmed roster/prices/player setup is checked.
+
+These are planning windows, not an automatic deployment or an exact submission-opening decision. Do not set submissionOpensAt, publish or open the real season from this agreement alone. Keep the final exact opening date and operational checks for later confirmation. Late real-world grid changes should be manageable through Admin; core software readiness should not depend on predicting announcements.
+
+## D58 — Connected published event Standings
+
+**20 November 2026:** owner resumed with the agreed next slice: connect Standings. Add an explicit emulator-mode view using the same read-only published snapshot/feed as Results and Paddock. Display Overall, R2P, R1/R2/R3, Manufacturer, Independents, Jack Sears and Forever Forward player tables. Category switching/search/example-player selection operate entirely on the loaded publication without new network requests. Keep existing layout, gaps, shared competition ranks and find-row interaction.
+
+Label the current data as fictional **published event tables**, not cumulative real-season standings. Fixture Alex is not the signed-in Alex Local Test account; use a labelled example-player selector. Previous-event movement is unavailable and not invented. No Fantasy Teams totals are supplied by this publication. Publish/revision refresh preserves category/search/player context, while unchanged revisions preserve table DOM/focus. Loading, unpublished, unavailable and signed-out states clear/hide rows without a scenario fallback.
+
+Connect links from Results and Paddock to these tables, preserving selected championship/player on navigation back to Results. Keep ordinary design preview mode separate. This slice does not aggregate multiple real events, update actual accounts, change the scoring engine or deploy production. Verify cached category switching, published-score matches, search/rank preservation, tied ranks, find-row focus, new revisions and sign-out clearing.
+
+### D58 owner review approved
+
+**20 November 2026:** owner reviewed connected Standings and confirmed it is working fine. Retain the published event table experience as the approved local baseline. This approval does not imply cumulative multi-event season aggregation, actual-account standings or team standings are complete.
+
+## D59 — Versioned engine checkpoints and safe recovery
+
+**20 November 2026:** owner requested preserving previous state and rerunning from a known safe event/version after describing destructive/manual Firestore repairs needed in 2026. Treat this as a requirement for the event-to-event engine, before it applies live changes. Preserve immutable results and engine runs, exact frozen inputs, before/after state and predecessor/rules versions. Preview replay and diffs on a separate candidate, flag downstream dependencies, and activate only a reviewed complete version. Never compound awards/movements on retries or delete old events as a correction process.
+
+Locked submissions/costs/cutoffs and already-used later-event conditions must not be silently rewritten. Corrections affecting already-played events require explicit reviewed treatment. Pot draws/payments stay separate and are never repeated by sporting replay. Current example publication snapshots are not yet full recovery. See 2027-engine-recovery.md; tool/build and recovery tests remain outstanding.
+
+## D60 — Official PDF second-check investigation
+
+**20 November 2026:** owner supplied an official result PDF to assess the proposed second-pair-of-eyes workflow before engine approval. Inspected its sole page visually and extracted text: 2026 Round 28, Brands Hatch GP, 11 October, AMENDED classification, printed 12:50 with provisional footer. Contains numbered finishes, explicit NC/DNF, car numbers, M/I classes/PIC, GRD starts for classified rows, lap times, M/I FL and penalty notes. JS eligibility/award is not explicit, NC has no numbered finish, and NC/DNF rows lack starting grids. Frozen fantasy cutoff fields are not established by the race sheet. Require mismatch/unverified distinctions, reviewed identity aliases and source/draft version binding; never silently infer missing fields or treat PDF inspection as engine approval.
+
+Save detailed findings in 2027-results-pdf-review.md. This is format assessment only, not a comparison to the current fictional Admin draft or an implemented PDF upload/checking service. No PDF copied into public assets; no results/state changed.
+
+### D60 starting-grid PDF and JS FL clarification
+
+**20 November 2026:** owner supplied starting-grid example and confirmed grids exist for every race; JS FL is fantasy-created, so absence of an explicit official JS award is expected. Inspected one-page Round 30 2026 grid (car/driver/grid position); previous classification PDF was Round 28, so they must not be paired for a real comparison. Use event/round/version validation and confirmed identity mapping before matching data. Separate grid evidence can address missing classified-sheet starts, subject to later amendments/start changes. Propose checking fantasy JS FL from confirmed JS eligibility plus official valid best laps; do not infer eligibility or new tie policies. Detailed notes appended to 2027-results-pdf-review.md. No site data or rules were silently changed.
+
+### D60 matching Round 28 pair checked
+
+**20 November 2026:** owner supplied the correct Round 28 starting grid. Visually inspected amended 2026 Round 28 grid and compared it with the earlier amended Round 28 classification. All 20 displayed classified-row GRD values agree; the same 23 driver/car identities appear. Grid supplies the otherwise omitted starting positions for Rainford 12, Taylor-Smith 8 and Shedden 14. NC numerical finishing-position ambiguity remains. Record as evidence of feasible document comparison, not an implemented parser, a 2027 entry validation or engine approval. Detailed notes saved in 2027-results-pdf-review.md.
+
+## D61 — Saved-results checking-pack download
+
+**20 November 2026:** owner approved the proposed independent second-check workflow and requested its first implementation. Add Download checking pack next to Save/Reload results draft in connected Admin step 3. Export an authenticated server-read JSON of the saved revision only, not unsaved browser edits or player/account data. Require Admin, an existing saved revision and exact revision match; reject stale versions. Unsaved edits disable the button, and edits/auth changes during a request prevent a stale download.
+
+Pack includes entered per-session finishes/statuses, race starts, FL categories, derived FF labelled as calculated from entries, driver identities/eligibility, frozen counts/IDs, source references, saved revision/time, rule/calculation fingerprints and content fingerprint. Repeated export time does not alter content identity. Exclude tokens, credentials, actor UID and player entries. Mark not_checked and owner approval required; export never approves, publishes or runs an engine. Report must cite the exact revision/fingerprint and distinguish matched/difference/not_evidenced.
+
+Current pack is explicitly fictional 2027 Thruxton, not the actual 2026 Round 28 evidence supplied for format assessment; official event/round/date, car-number and reviewed-alias metadata remain unconfigured in the fixture. Do not silently match it to those PDFs. Automatic PDF parsing/upload, report import/approval storage and an engine check gate remain future work. No saved results changed by export. Model/UI tests cover fingerprint integrity/stability, saved corrections, permissions/stale revisions, no private data and unsaved-edit blocking.
+
+### D61 downloaded pack inspected
+
+**20 November 2026:** owner supplied downloaded checking pack `2027-example-thruxton-check-r5-929176995994.json`. Parsed the actual file and independently recomputed its content hash; it matches fingerprint 92917699599487796fbee01667b77fae3ab7e5e78b4cc362511b6c92f30560eb. Saved draft revision 5, 22 driver records, four sessions, frozen 14/8/6 category counts, all required classified race starts present, and Ash DSQ in all four sessions are included. Verification remains not_checked; this is pack-format/content integrity review, not official-result correctness approval.
+
+Real-check prerequisites remain: actual event/round/date and driver number/alias metadata, and matching official evidence. Entered sources in this sample are the league homepage, not individual result-document references. Raw DSQ rows retain entered finish/FL values, which the scorer ignores under zero-session rules; a comparison must preserve that distinction rather than award those bonuses. No source file/site records changed by inspection.
+
+## D62 — Fixed Race 1 PDF reference for deliberate error test
+
+**20 November 2026:** owner requested a PDF matching current Race 1 test inputs, then plans to change entries and send a new checking pack to demonstrate discrepancies. Created `output/pdf/2027-thruxton-race1-reference-r5.pdf` from the supplied downloaded revision-5 pack (fingerprint 92917699599487796fbee01667b77fae3ab7e5e78b4cc362511b6c92f30560eb). One-page clearly fictional baseline, not an official timing document. Shows 22 driver names, category, grid, raw entered finish/status/FL flags, derived FF and race points. Explicitly marks Ash's DSQ retained FL flag as ignored; effective M FL absent, I/JS Tom Ingram.
+
+Rendered and visually inspected the PDF, then independently checked all 22 extracted rows against the JSON and shared Overall scorer. Source file and site results unchanged. Keep this PDF fixed; future comparison is limited to Race 1 and this fixture baseline. Other sessions are not evidenced by it. User should save altered entries/export a new pack; no publication or engine run is needed for the discrepancy test. No comparison outcome is pre-approved.
+
+### D62 deliberate error comparison — revision 6
+
+**20 November 2026:** owner supplied revision-6 pack and fixed Race 1 reference PDF. Verified fingerprint 4dfc258db8baf3bfac6bc53562471b3c9bd12ae19ac60b98d13dbc88d8e9cf20, extracted/re-rendered the uploaded PDF and compared all 22 Race 1 rows. Five input discrepancies: added M FL for Mikey Doble, added I FL for Gordon Shedden, Chris Smiley finish 11→3, Example driver 20 FINISHED→DNS, Example driver 22 finish 22→21. Internal conflicts: duplicate finish 3 (Chris/Dan), duplicate finish 21 (Examples 21/22), duplicate I FL (Tom/Gordon). All grids/categories match; 17 driver entries otherwise unchanged. Ash DSQ/ignored raw M flag matches baseline. No green light; no site data changed. Detailed report saved at output/reports/2027-race1-check-r6.md, scoped to Race 1 only. Other sessions not checked against this single-race PDF.
+
+## D63 — Prevent structural result-entry conflicts before saving
+
+**21 November 2026:** owner identified, through the deliberate PDF comparison, that actual result entry should prevent duplicate finishing positions and multiple FL winners per category. Add immediate UI conflict feedback and shared server checks: classified FINISHED/NC positions must be unique per session, and only one scoring FL winner per Manufacturer/Independent/Jack Sears category is allowed (at most three across the field; at most two for one driver).
+
+Typing can temporarily leave an incomplete/conflicting field, but Save is disabled until conflicts are resolved. On committing an occupied finish, offer an explicit confirmed swap of the two drivers' finishes if safe; cancellation restores the prior entry. Reject a status change that would create a duplicate classified position. A second category FL selection is rejected with the current winner named; clear it first to move the award. Setting DNS/DSQ clears FL awards and disables those controls; legacy excluded raw flags are ignored for scoring, not silently migrated on load.
+
+Server rejects duplicate classified finishes/category awards even if the browser is bypassed. This supersedes D54's allowance for saving temporary duplicate positions; blank unfinished fields remain saveable. Existing saved invalid test draft is not silently changed: display conflicts and require correction before another save. Checking-pack reads still permit forensic export of the existing saved record. Unique but incorrect entries still require the independent PDF comparison; these guards are not source verification.
+
+Verified entry-model/UI/server checks, including cancel/confirm swap, valid three-category distribution, dual-category driver FL, DSQ clearing and continued unfinished drafts. No production or 2026 changes.
+
+### D63 owner verification — conflict list displays correctly
+
+**21 November 2026:** owner confirmed the existing deliberate-error draft shows exactly the intended conflicts before saving: duplicate Independent FL (Tom Ingram/Gordon Shedden), duplicate finish 3 (Chris Smiley/Dan Cammish), and duplicate finish 21 (Example drivers 21/22). Record display/recovery guidance as owner-verified. Do not infer that the owner has corrected the draft or rechecked it against the PDF yet.
+
+### D62 corrected pack comparison — revision 7
+
+**22 November 2026:** owner supplied revision-7 checking pack. Content fingerprint c4d8eb9fdc89019762f4d6f91a8acdc3a3c8d718a1fa2dd884db6b96cc74aa8e verified. Confirmed PDF unchanged by SHA-256 before reusing its visually reviewed/extracted table. All 22 Race 1 entries match names/categories/starts/raw finishes/statuses/FL flags; recalculated race points and FF match. All five revision-6 discrepancies corrected; no duplicate classified positions or scoring FL winners. Ash's DSQ/ignored raw flag matches baseline. Outcome: no discrepancies in checked Race 1 fields, not blanket engine approval. Report saved output/reports/2027-race1-check-r7.md. Other sessions not checked; no site state changed.
+
+### D62 owner approval — second-check proof of concept successful
+
+**22 November 2026:** owner called the deliberate-error/correction comparison a success. Approved proof of concept: fixed fictional Race 1 reference → exported saved revision 6 → five discrepancies and structural conflicts identified → corrected saved revision 7 → all 22 Race 1 entries matched. Retain independent comparison with explicit revision/fingerprint/scope. This does not imply production PDF parsing, imported report approvals, whole-weekend verification or actual official-result validation are implemented. Resume the event-to-event engine/checkpoint build with this comparison workflow recorded as the working approach.
+
+## D64 — Recovery ends at next cutoff; ordinary corrections replace calculations
+
+**22 November 2026:** owner set full recovery boundary to the next event's submission deadline. Before Event 4 cutoff, an Event 3 error may be recovered to end of Event 2; at/after Event 4 cutoff it may not. This supersedes the earlier proposed boundary at submission opening. “Started” in these examples is interpreted as the stated cutoff, not first submitted entry or first race time.
+
+Full recovery removes Event 3 results/derived engine state from active use while preserving its submitted selections and original entry/cutoff inputs. Preserve old results/runs/publications as inactive audit versions, not hard-deleted data. Keep real money/draw ledger intact. A smaller result error should use corrected-results/recalculate: start from the original event checkpoint, recompute all affected outputs once, preview diffs and replace the active version. Never apply deltas to already-mutated current budgets/values or duplicate totals/bonuses. Same boundary applies when a correction would affect later locked financial/selection conditions.
+
+Pre-cutoff next-event entries affected by changed conditions must be identified for reviewed treatment, not silently invalidated/repriced. Post-boundary sporting-only correction policy and final-event deadline remain undecided. Draft config and recovery specification updated; recovery UI/engine and its tests remain unbuilt. See 2027-engine-recovery.md.
+
+## D65 — First next-event driver preparation preview
+
+**22 November 2026:** implemented local Admin step 6 read-only driver preparation. Uses an immutable, create-only fictional event-start input snapshot and the published example results, never the unsaved/saved draft. Shows original/proposed base value, movement, GP/EP and proposed Elite/High/Middle/Low allocation. Warns when saved and published revisions differ. Uses frozen grid PPV, original TDV/unrounded EP, unchanged 10% value movement and £0.10 floor. Repeating the preview does not compound changes. Tier construction reserves forced-Low places within the current grid allocation and uses whole tied-group common history.
+
+The example starting values, zero BTCC points and empty earlier history are explicitly fictional. The named predecessor is a fixture reference, not a complete recoverable season checkpoint. Next-cutoff boundary evaluation is included, but applying values, player budgets/Boost, affected-entry review, full recovery and real-event snapshots remain unbuilt. No production or player conditions updated.
+
+Validation: 181 passing / six environment-dependent pending in the full local suite; live emulator Admin GET returned 22 drivers, PPV 841, applied=false and a stable repeat fingerprint; ordinary player rejected with 403. Owner visual review pending.
+
+## D66 — Retain separate driver movement and player loss protection
+
+**22 November 2026:** owner confirmed retaining the 2026 behaviour after checking js/admin/engine.js. Driver base values reflect the full engine movement, subject to the £0.10 minimum value; there is no £0.10 per-event driver loss cap. For player budget movement, each selected driver's negative contribution is capped at -£0.10, while positive contributions count in full. Thus four selected drivers each falling £0.20 reduce the player's base budget by £0.40, not £0.80. The existing aggregate negative cap is £0.60 (consistent with six selections). This is separate from the £9.70 available-budget floor. Carry this distinction into the forthcoming player-budget preparation; the driver preview remains unchanged.
+
+## D67 — Read-only player-budget preparation in Admin step 6
+
+**22 November 2026:** added pure integer-pence budget preparation to the existing next-event preview. For each fictional player show original base, protected driver movement, proposed base, Boost, target-event team bonus, protection top-up and available budget. Expand driver contributions to see raw movement versus player-applied movement. Loss cap 10p per selected driver / 60p total; gains full; no permanent inclusion of Boost, team bonus or minimum-budget top-up. Team 5p only for its target event. Retained 2026 Boost ladder (positions 1–18: 0,1,2,3,4,5,6,7,8,10,12,14,15,16,17,18,19,20 pence; positions 18+ use 20p), zero Event 1, half Event 2 with legacy penny flooring, full thereafter. Config now records the ladder and loss caps.
+
+Separate create-only fictional budget inputs preserve original driver starting checkpoint. Example base budgets, fixed championship-position inputs and team-bonus eligibility are explicitly fictional; this does not calculate real cumulative standings or determine actual team winners. Source fingerprint includes budget inputs. Repeated previews do not compound; all operations remain read-only apart from explicit fixture creation. No actual account balances, submitted entries, publications or 2026 data changed.
+
+Validation: full suite 185 passing / six pending; focused five budget/UI checks passed after config integration. Live emulator Admin returns five stable fictional budget proposals with applied=false; ordinary player gets 403. Owner visual review pending. Next: connect reviewed cumulative standings/team awards and complete preserved run inputs before implementing apply/recovery.
+
+### D67 owner verification
+
+**22 November 2026:** owner observed Ash Sutton's -£0.31 driver movement being limited to -£0.10 player-budget contribution for Sam, Jamie and Alex, and approved continuing. This verifies the visible loss-cap example, not every budget/Boost/team calculation.
+
+## D68 — Calculated championship position feeds the Boost preview
+
+**22 November 2026:** step 6 now adds the published Overall player event total once to separate preserved pre-event championship points and ranks the resulting totals. Those positions replace the fixed budget fixture positions when calculating Boost. Display shows before points, event points, after points and position. Pre-event points are explicitly fictional (not reconstructed actual history). Same points share competition rank, consistent with existing points-table display; ID sorting is display-only and never changes Boost for equal totals. This is preview behaviour, not a newly owner-approved season championship tie-break rule.
+
+Prior-points input is create-only in example_championship_inputs/example-thruxton, scoped to the same event/predecessor. Missing/duplicate/invalid player totals or scope mismatch block calculation rather than falling back to fixed ranks. Fingerprint includes prior points and published player totals. Repeated preview/corrections start from preserved points, not a prior calculation. No public Standings, account balances, publication or entry changes. Team awards remain fictional inputs, not calculated winners; real cumulative linkage, full checkpoint/apply/recovery remain outstanding.
+
+Validation: 188 passing / six environment-dependent pending. Live local endpoint returned five championship rows, all Boost positions matched calculated ranks, repeat results identical, applied=false; ordinary player denied 403. Owner visual review pending.
+
+### Team award foundation — winner policy awaiting clarification
+
+**22 November 2026:** owner approved proceeding with team-bonus work. Added a pure reviewed-winner award function: all winning/tied teams get +5, each member gets 5p explicitly targeted at the next event; duplicate/cross-team membership and unknown winners rejected. Three focused tests pass, including ties and repeat/no-mutation. No automatic winner selection, fixture seed, UI connection or actual awards applied in this slice yet.
+
+Inspection found 2026 team standings sum members' points using live player team assignments. Asked owner whether 2027 Team of the Weekend should sum members' Overall weekend points using cutoff-frozen membership. This exact scoring/membership rule remains pending the answer; do not infer confirmation from the prior direction to continue. Existing step 6 team bonuses remain labelled fictional fixture inputs until integration.
+
+## D69 — Confirmed team winner basis and connected award preview
+
+**22 November 2026:** owner explicitly confirmed highest combined members' Overall weekend points, with membership frozen at the event submission cutoff. Local Admin step 6 now computes team scores from published player totals and a separate create-only fictional membership snapshot. Shows team/member contributions, winning teams and +5 team points; all tied winners get full awards. Every winning member's target-next-event 5p feeds the budget preview before minimum protection. Replaces fixed fixture bonus flags; if no team snapshot exists, no team bonus is included and UI says so. Duplicate membership, scope mismatch and missing published member results block calculation. Unassigned players do not create a team or receive awards.
+
+The seeded two teams/memberships are fictional cutoff-snapshot examples, not actual frozen live memberships. Current published example: Example Lime Racing 371 vs Example Paddock Racing 319; calculated 5p for Sam/Jamie, none for Alex/Robin/Taylor. Do not change published results merely to demonstrate a tie; automated tests cover full tied awards and corrected winner replacement. Fingerprint includes team inputs; repeat remains read-only. No team standings, individual Overall points, real account budgets or publications updated. Real cutoff membership capture and applying team points/bonuses remain outstanding.
+
+Validation: 194 passing / six pending in full suite; ten focused team/championship/UI integration checks passed after wiring. Local endpoint verified team bonus matches every budget row, stable repeated result, applied=false, ordinary player denied 403. Owner visual review pending.
+
+### D69 owner verification — team preview
+
+**24 November 2026:** owner confirmed the connected team calculation/bonus preview is working and approved proceeding to saved engine-run reviews.
+
+## D70 — Immutable saved engine-review versions
+
+**24 November 2026:** Admin step 6 now offers Save this engine review and Show saved engine reviews. Save recalculates server-side within the same Firestore transaction that reads preserved inputs/current publication, checks the exact reviewed fingerprint and next-cutoff boundary, then creates an immutable content-addressed record in seasons/2027/example_engine_runs. Complete driver/budget/championship/team inputs are required. Preserves all those starting inputs, the published example snapshot, calculation version, output review, source revision/fingerprint and saving Admin/time. Same inputs reuse the existing record; changed source requires Calculate again. Algorithm changes must increment calculation version before new saves.
+
+History lists latest 20 saved reviews and can reopen their preserved calculations after reload/sign-in. Historical display explicitly labels its cutoff status as recorded, and cannot be re-saved without calculating current inputs. Role loss clears both review and history. Admin-only read/save endpoints; no client-supplied calculated amounts accepted. Save writes only the isolated engine-review collection. No active values, tiers, budgets, scores, entries or Pot money changes.
+
+Scope: this is a self-contained saved calculation/review for the existing fictional event, not a complete season checkpoint, applied engine run, production backend or recovery tool. Applying reviewed outputs, carrying real entry/cutoff snapshots, next-event affected-entry review and actual full-season restoration remain outstanding. Saving an old published revision when a newer draft exists retains the visible warning and uses only that publication.
+
+Validation: full suite 197 passing / six pending; isolated new emulator project verified two concurrent saves create one review and history reloads it without changing existing fixtures. Local current-project history GET and stale fingerprint rejection verified; ordinary player denied history. No owner test review was created automatically. Owner review pending.
+
+### D70 owner verification — save and reopen review
+
+**24 November 2026:** owner confirmed completing steps 1–4: calculate preview, save engine review, refresh or sign out/in, show saved reviews and reopen. Reported all working. Mark this persistence/reopen journey owner-verified. This does not verify applying a run, full season recovery, concurrent-save behaviour by the owner or duplicate-save behaviour beyond automated checks; those are separate scopes.
+
+## D71 — Apply a reviewed run to isolated example state
+
+**26 November 2026:** owner approved proceeding after verifying saved-review persistence. Local Admin now offers Apply saved run to example state (enabled after saving/opening a review) and Show applied example state. Explicit confirmation describes first application/replacement and account isolation. Server recalculates from current inputs/publication in the apply transaction, checks fingerprint, saved run scope/calculation/output compatibility, complete inputs and the next-cutoff boundary. Requires caller's observed prior active run ID; changed active state blocks replacement.
+
+Application atomically creates an immutable record in example_engine_applications/{runId}, preserving before/after example state, and replaces example_engine_state/example-thruxton. Whole calculated driver/tier/championship/team/budget outputs are replaced, never incremented onto already-changed outputs. Reapplying the active run returns already-applied without another write. Previously applied/superseded runs cannot be applied again through this endpoint. Saved engine reviews remain unchanged. Only these example application/state paths are written; real accounts, submissions, starting inputs, result publications, cumulative public standings and Pot ledger remain untouched.
+
+Scope remains isolated fictional state. This is not real-season application or full recovery: prior state is preserved, but no restore button exists yet; real cutoff/entry snapshot linkage, affected next-event entries and complete season checkpoint restoration remain future work. Old saved reviews may be reopened; stale ones must be recalculated/saved before apply. Historical cutoff labels remain as recorded, while apply always checks server time.
+
+Validation: 199 passing / six pending. UI checks cover confirmation cancel/accept, repeat message, state display and sign-out clearing. Unit checks cover stale/unsaved/tampered/non-admin/at-cutoff rejection, replacement and immutable history. Fresh isolated emulator project verified concurrent apply once and corrected replacement with prior state retained. Local current-project endpoint access/stale-apply checks passed; no owner review applied by testing. Owner review pending.
+
+### D71 owner verification — apply/repeat/reload
+
+**26 November 2026:** owner completed application test steps 1–5 (calculate/save, apply/confirm, inspect, repeat, refresh/show state) and confirmed values remained the same. Mark isolated apply repeat protection and reload persistence owner-verified.
+
+## D72 — Review and restore the preceding isolated example state
+
+**26 November 2026:** owner approved continuing with recovery. Admin step 6 now offers Review recovery of last example application. It previews current/target available budgets, expandable driver values/tiers and championship totals, then requires Confirm recovery of example state plus confirmation. Undo restores the immediately preceding application's preserved before-state. If the first application had no before-state, it returns to no applied example run; it does not invent baseline applied balances.
+
+Admin-only recovery transaction checks exact current application history, fictional event scope, preserved inputs, server time before the earliest current/saved next cutoff, and a review fingerprint over current/target state/deadline. Changed state/inputs reject stale recovery. Atomically records an immutable example_engine_recoveries record and replaces only example_engine_state. Saved reviews, applications, selections, input snapshots, drafts, publications and Pot money remain untouched. Repeat/concurrent restore cannot perform the same recovery twice. Reapplication after recovery uses a new immutable application record tied to the recovery ID; the original application is retained. Earlier applied states may be recovered in sequence while in bounds.
+
+Scope: this is recovery of isolated fictional engine outputs only, not full season recovery or clearing active published event results. Real cutoff snapshots, next-event affected selections and wider event/season state remain future wiring. No owner state restored by automated testing.
+
+Validation: 202 passing / six pending; focused UI checks cover review/confirm, no-applied-state display and role-loss clearing. Unit tests cover first/earlier-state recovery, reapply/recover cycles, preserved selections/history, stale token and exact cutoff/non-admin rejection. New isolated emulator project verified concurrent restore once plus reapply/recover. Current owner project Admin review and player denial verified read-only; target currently no applied example run. Owner review pending.
+
+### D72 owner feedback — 27 November 2026
+
+Owner reviewed the recovery slice and reported “that adds up good.” Record positive feedback on the recovery review. This response does not explicitly confirm completing every restore/refresh step, so do not mark the full recovery persistence journey owner-verified without that evidence.
+
+## D73 — First cutoff snapshot rehearsal in entry-locking step
+
+**27 November 2026:** owner approved starting cutoff snapshots. Added local Admin step 2 (Check and lock entries) Cutoff snapshot rehearsal, separate from the current Thruxton/actual Event 1 fixtures. Review shows 22 fictional active drivers, frozen category IDs/counts (14 M / 8 I / 6 JS), base prices, four selections and one missing entry, budgets, final selectable per-pick prices, entry revisions/timestamps, memberships and permanent Event 1 selected/no-SLD choices. Records Event 1 rules (3–6, no tiers/Elite premium, +5% SLD, £9.70 protection); validates entry uniqueness, active selections, within-budget pricing and submission time strictly before cutoff.
+
+Source is a create-only fictional staged rehearsal with a simulated past deadline (26 November 14:00 UK), not reconstructed historic live data. Admin freeze transaction requires deadline reached and reviewed fingerprint unchanged, then creates immutable example_cutoff_snapshots/rehearsal. Repeated/concurrent freeze reuses that record. Reads thereafter use the frozen snapshot even if editable source changes. No real Event 1 submission, Thruxton input, driver grid, team assignment or existing engine checkpoint modified. Seed --with-cutoff-fixture creates only the separate rehearsal source.
+
+Scope: snapshot foundation and persistence rehearsal, not real scheduled cutoff capture, admin post-cutoff configuration locks, atomic real entry/roster capture, later-event tier/repetition snapshotting or scoring/engine consumption. Those remain to be wired. No owner rehearsal frozen automatically.
+
+Validation: 206 passing / six pending; UI verifies placement in step 2, freeze/reload and role-loss clearing. New isolated emulator verified concurrent freeze once and unchanged frozen roster/entries after later setup edit. Local Admin GET/asset and ordinary-player denial passed; owner fixture remains unfrozen for review. Owner review pending.
+
+### D73 owner feedback — 29 November 2026
+
+Owner reported cutoff rehearsal was OK and approved the next linkage. Existing frozen rehearsal record confirmed present by local reads; it was not re-frozen or modified for this work. Do not infer every manual review step from the brief feedback.
+
+## D74 — Scoring and value/budget check consumes the frozen rehearsal
+
+**29 November 2026:** added Calculate using frozen snapshot to Admin step 2 cutoff rehearsal. Read-only calculation reads only example_cutoff_snapshots/rehearsal and a separate fixed result/rule pack bound to that snapshot fingerprint. Uses snapshot drivers/eligibility/grid/category sizes and player selections/names, not editable setup/current rosters. Overall, seven standalone tables, Forever Forward, driver GP/EP/base-value movements, frozen team membership awards and submitted players' budget proposals are calculated. Event 1 totals supply Event 2 half-strength Boost. Existing value formula is shared through valuesOnly mode, not duplicated.
+
+Rule/result pack is a create-only fictional calculation fixture attached now, not a claim all engine rules were captured at the earlier simulated cutoff. Results are from a fixed fictional complete grid, not official PDFs/current Thruxton draft. Input/result identity mismatch blocks. Taylor is shown with zero event points for missing entry; missing-entry budget processing and next-event tiers are explicitly excluded. No tier guesses from missing BTCC/ranking inputs. Current Thruxton results, saved runs/applications, actual submissions and public standings untouched; nothing saved/applied/published by calculation. Rehearsal remains separate from real event lifecycle and existing engine-run application route.
+
+Seed --with-frozen-calculation-fixture requires the existing frozen record and never overwrites an existing pack. Admin endpoint GET only; ordinary player denied. Validation: 209 passing / six pending; focused UI/model tests include frozen-source consumption, ignored editable setup, mismatched roster/binding failure, repeatability and sign-out clearing. Live endpoint verified 22 drivers, PPV 841, five player scores/four budget proposals, repeat unchanged, applied=false. Owner review pending.
+
+### D74 owner feedback — 29 November 2026
+
+Owner could see the frozen calculation and approved proceeding with missing-entry/tier completion and saved-review linkage. This records visibility/continuation, not an independent validation of every score.
+
+## D75 — Complete frozen review: missed entries, Event 2 tiers and persistence
+
+**29 November 2026:** frozen rehearsal now calculates all five player budgets. Missing entry explicitly supplies no picks and zero driver-budget movement; base budget stays unchanged, while normal next-event Boost/team bonus/protection remain separate. Existing non-missing budget outputs remain unchanged. Taylor's example: base £10.00 unchanged, Event 2 half-strength Boost 2p. No missed-entry penalty invented (configured policy is zero).
+
+Added separate create-only fictional ranking pack bound to the frozen fingerprint: explicit first/surnames, zero example BTCC points, no earlier weekend history, configured tier populations and next-example cutoff. Uses the existing shared driver preparation/tie logic to produce all Event 2 tiers from Event 1 scores. Example allocation 3 Elite / 6 High / 7 Middle / 6 Low. Ranking inputs cannot override frozen identities/base prices. Existing frozen snapshot and fixed results/rules pack never overwritten.
+
+Admin step 2 Calculate using frozen snapshot now offers Save frozen engine review and Show frozen engine reviews. Save transaction recalculates server-side, checks reviewed calculation fingerprint and next cutoff, and immutably preserves frozen snapshot, result/rule pack, ranking pack and complete outputs in example_frozen_engine_runs. Concurrent/repeat save reuses one content-addressed version. Scoped existing history reader opens these reviews separately from prior Thruxton records. Historical view labels preserved outputs and requires current calculation to save again. New calculation version frozen-rehearsal-v2 prevents silently treating older partial outputs as equivalent.
+
+Scope: complete saved calculation for the frozen fictional rehearsal, not yet routed through apply/recovery or official-results publication. No real account/selection/public standings changes. Earlier Thruxton application/recovery remains separate and unchanged. Real automatic cutoff lifecycle and later-event authoritative inputs still outstanding.
+
+Validation: 212 passing / six pending. Model/UI checks cover missed-entry base, complete allocation, save/reopen, unchanged source data, scoped history and stale/cutoff/access rejection. New isolated emulator verified complete review concurrency/history. Local Admin returned five budgets/22 assignments, Taylor base1000/Boost2, applied=false; stale save409 and player denial. No owner review auto-saved/applied. Owner review pending.
+
+### D75 owner feedback — 29 November 2026
+
+Owner could see the complete frozen-review slice and explicitly approved connecting it to apply/recovery. This records visibility and authorisation, not full manual persistence verification.
+
+## D76 — Frozen review through isolated apply and recovery
+
+**29 November 2026:** added Apply saved frozen review, Show applied frozen state and Review frozen-state recovery within cutoff rehearsal. Saving/opening a complete frozen review enables apply. Confirmation precedes the write. Recalculates from frozen snapshot/result-rule/ranking packs, verifies exact fingerprint, saved inputs/outputs/version/status, next cutoff and observed state fingerprint. Whole five-player/22-driver output set (Overall, standalone, Forever Forward, values, tiers, awards, budgets) replaces example_frozen_engine_state/rehearsal. Repeat active run is idempotent. Immutable example_frozen_engine_applications records preserve before/after state.
+
+Shared recovery service now supports explicit frozen-rehearsal scope with separate state/run/application/recovery paths. Recovery review shows budgets and expandable driver values/tiers before confirmation; exact state/history/token and earliest saved/current next cutoff checks apply. Restores prior applied frozen state, or no applied run after first application. Reapplication after recovery records a new immutable application. Snapshot, frozen entries/prices, source packs, saved reviews, earlier Thruxton state/history, real accounts/publications and Pot records are untouched. Old Thruxton UI/service retain their default scope. Unknown history/recovery scopes reject rather than selecting another state.
+
+Scope remains fictional isolated engine state, not a public results publication or full real-season recovery. Source packs are fixed testing inputs; actual official result editing and automatic real cutoff capture remain future integration. No owner frozen run applied/recovered by automated checks.
+
+Validation: 216 passing / six pending; focused apply/UI checks after final status guard passed. Tests cover repeat/concurrent apply, current-state fingerprint, corrected replacement from original budgets, prior restoration, reapply, cutoff/access rejection, scoped isolation and sign-out clearing. New isolated emulator verified concurrent apply/recovery once and subsequent reapply. Local owner-project state/UI asset/access/stale-apply checks passed read-only. Owner review pending.
+
+### D76 owner feedback — 29 November 2026
+
+Owner responded “OK, thats fine” to the connected frozen apply/recovery workflow. Record positive feedback; the brief response does not explicitly confirm completing each apply/repeat/refresh/recovery step, so keep the exact manual verification scope distinct from automated test coverage.
+
+## D77 — Frozen result entry/publication feeds the frozen engine
+
+**29 November 2026:** owner approved proceeding to frozen official-result-entry/publication linkage. Added Step 3 Frozen rehearsal results and publication editor (R2P/three sessions, start/finish/status, eligible category FL, four source URLs). Roster, categories, frozen grid/player picks assembled server-side from immutable cutoff snapshot; client sends only raw ID/session rows and source URLs. Shared validator/scorer now accepts explicit expected frozen fixture while old Thruxton defaults remain unchanged. Duplicate classified finishes/category awards block save; incomplete drafts may save, full publication validation rejects missing source links/required results/starts. DNS/DSQ clears/disables FL in this editor. No fuzzy driver identity import or PDF approval implied.
+
+Draft revision CAS and immutable per-save history under example_frozen_result_drafts. Review checks the exact saved revision/fingerprint; explicit confirmed publication creates immutable per-revision example_frozen_result_publications history plus active pointer. Repeated/concurrent publication reuses the same version. Source links are format validation only, not independent official-result verification. Publication blocked at next example cutoff; wider post-cutoff sporting correction remains undecided.
+
+Frozen calculation/apply now consumes the current matching publication once present, otherwise retains the clearly labelled fixed pack before first publication. No draft fallback. Effective calculation pack includes published raw results, revision and publication fingerprint; saved new review also preserves full publication including sources. New publication changes engine fingerprint and stales old saved review; does not auto-apply/alter existing state. Local publication event refreshes frozen calculation display without page reload and clears selected old run. Initial fixed results/rules, snapshot, selections, existing runs/applications, real accounts, old Thruxton/public results and Pot records untouched.
+
+Scope is still the separate fictional frozen rehearsal, not real season official results/public player standings or automatic real cutoff capture. Independent checking-pack/PDF workflow is not yet linked to this new editor. Existing Step 3 Thruxton editor remains available and separate.
+
+Validation: 221 passing / six pending; eight focused checks passed after adding full publication provenance to saved inputs. Tests cover result edits/draft isolation/source validation, roster/duplicate/access/stale rejection, immutable publication, new engine review/apply/recovery from publication, editor placement/status/scoring/source input and sign-out clearing. New isolated emulator verified concurrent publish once and resulting review/application. Owner-project GET loaded 22-driver unsaved draft revision0/no publication; ordinary player denied and asset available. Owner results not saved/published by tools. Owner review pending.
+
+### D77 owner verification — 29 November 2026
+
+Owner reported “that works” after the frozen result edit/save/validate/publish test instructions. Record owner approval of the visible frozen results-to-publication workflow. Do not infer a separate new engine application/recovery test or independent official-source verification from this response.
+
+## D78 — Complete corrected-weekend integration rehearsal
+
+**29 November 2026:** owner authorised the end-to-end correction rehearsal. Added a reusable integration scenario and regression test. Executed against a fresh isolated demo Firestore emulator project, not owner fixtures: publish baseline → save/apply complete frozen review → save correction without changing published/applied outputs → publish correction → reject old engine run → save/apply replacement → repeat/reload → recover preceding applied outputs → reapply corrected review. Ten explicit checks passed, including unchanged full frozen-snapshot hash (entries/prices/SLD/memberships), preserved earlier saved review, no duplicated outputs and publication retained during engine-state recovery.
+
+Fictional scenario changes Ash Race 3 to DSQ: driver weekend 72→51; Sam/Jamie/Alex/Robin event totals 172→151. Their proposed bases £10.27→£10.16 and available amounts £10.32→£10.21. Taylor stays zero event points, £10.00 base, £10.02 available. These figures describe separate test data, not current owner account state. No owner publication, applied state, selection or production data changed.
+
+Report: output/reports/2027-corrected-weekend-rehearsal-2026-11-29.md. Full suite 222 passing / six pending. Service/Firestore integration verification is distinct from manual browser review, official PDF verification, real cutoff capture or full real-season recovery; those are not established by this rehearsal.
+
+## D79 — Provisional, event-confirmed cutoff times
+
+**5 December 2026:** owner agreed to build against the existing 2027 event calendar while confirming session/cutoff times later. Working cutoff remains 14:00 Saturday Europe/London, explicitly provisional, with an event-specific editable deadline. Timing principle: after second practice, before qualifying starts. Official timetable must be checked and the individual deadline confirmed before real submissions open. Once locked, preserve that deadline and its frozen inputs; later calendar edits must not alter historic snapshots. Supersedes the earlier treatment of every 14:00 deadline as final.
+
+Draft config now marks all ten event cutoffs provisional/unconfirmed and records the confirmation requirement. This is configuration/specification only: the real-event opening gate/editor is forthcoming, not claimed implemented. Existing local emulator fixtures, countdowns, submissions and frozen rehearsal snapshots were not changed. Build can proceed with provisional times.
+
+Owner supplied revised practice/qualifying/R2P format. Previously confirmed qualifying-group scoring now flagged for review because a single group is described; no replacement scoring or silent deletion agreed. Existing scoring flag retained with review-required status until a decision is made. No official timetable verification or precise new session times inferred.
+
+## D80 — Real-calendar preparation, cutoff confirmation and opening gates
+
+**5 December 2026:** owner approved continuing against the existing calendar with provisional times. Added Admin Step 1 2027 calendar and event setup. Lists all ten real dates/rounds. Preparation stores cutoff UK time (14:00 initial), optional unknown FP2 end/qualifying start/timetable source/opening local datetime. Draft saves do not require unknown session times. Confirm requires a source URL and cutoff strictly after FP2/before qualifying; this records administrator confirmation, not independent verification of the linked timetable. Edits reset confirmation to provisional. UK time conversion handles GMT/BST and rejects nonexistent local times.
+
+Preparation lives in event_preparations with revision CAS and immutable per-revision audit. Does not modify existing active events when saving/confirming. Opening is separately server-gated on confirmed timetable, opening window arrived/not past cutoff, ready season/versioned rules, explicit real-entry-backend readiness, confirmed event roster/prices/eligibility/tiers and enrolment. Existing local test events and locked/frozen events are protected. Opened/locked or cutoff-passed preparation cannot be rewritten through this interface. Positive fully-ready opening branch is tested only with isolated fixtures; owner state remains closed. No confirmed real timetable, roster or backend-ready flags invented.
+
+Shared countdown now explicitly labels provisional deadlines (including accessible label), using active calendar/event data rather than unpublished planning edits. Current local Event 1 entry and all frozen rehearsals unchanged. UI can save provisional preparation now; confirmation/open remain unavailable until actual details/prerequisites are provided.
+
+Scope: real-date planning and readiness controls, not completed general real-player entry backend, roster/enrolment managers, close/reopen amendments, automatic real cutoff snapshot capture or deployment. Entry backend readiness remains false/unset so the opening action cannot bypass the missing wiring. Actual event-by-event immutable locking is next lifecycle work.
+
+Validation: 228 passing / six pending; tests cover UK conversion, ten-event listing, provisional save/confirm/reset, opening prerequisites, stale/access/at-cutoff protection, protected local event, isolated ready-open branch, UI placement/save/confirmation/open blocked and sign-out clearing. Fresh emulator project verified concurrent edit rejection, confirmation reload and no active-event write on blocked opening. Local Admin returned ten events, provisional14:00/canOpen=false; player denied and asset available. No owner preparation saved by tools. Owner review pending.
+
+### D80 owner verification — preparation persistence
+
+**5 December 2026:** owner confirmed event preparation remains saved after reload. Mark preparation save/reload owner-verified. Confirmation, opening real submissions and automatic cutoff capture were not reported tested and remain separate scopes.
+
+## D81 — Confirmed season drivers/players feed event readiness
+
+**5 December 2026:** owner approved linking event driver/player readiness. Step 1 calendar now offers Review event drivers and players. Admin-only service reads seasons/2027/drivers and /players, displays readiness issues and allows explicit event list confirmation from eligible current season records. No placeholder participants created. Known local example account IDs and localTestAccount/fictional records excluded. Driver confirmation requires explicit confirmationStatus=confirmed, active season2027 identity, base price and canonical/recognised category eligibility; Event 2+ also requires tier. Player confirmation requires enrolmentStatus=confirmed, matching UID, active season2027 name and valid budget/Boost. Existing source-record creation/confirmation managers remain separate future work.
+
+Confirmed event rosters/enrolments store normalized source snapshots/fingerprints, IDs and immutable per-revision audit, with revision conflicts. Canonicalises M/I/JS without changing source docs. Requires a calibrated grid size (currently15–24), with exact tier counts for later events. No writes to source profiles, budgets, actual event/open state or submitted entries. Participant confirmation blocked once event is open/locked/past cutoff, including the existing open local Donington test fixture.
+
+Preparation GET/open now rereads confirmed source records and rejects missing/unverified or changed lists, including changed price/eligibility/enrolment; stored snapshot itself must match its source fingerprint. Confirmation does not bypass timetable/season/backend readiness gates. This supersedes D80's test-only assumed confirmed roster documents: confirmation must now come from matching current source records.
+
+Current owner emulator: zero ready drivers, zero ready real players; two local test accounts excluded; canOpen=false. This is expected while real confirmations/prices wait. No owner lists confirmed by tools. This is readiness wiring, not complete driver/player profile administration, real entry backend or automatic real cutoff capture. Existing local fixture must be deliberately migrated later, not overwritten.
+
+Validation: 232 passing / six pending; ten focused checks passed after final source-integrity guards. Tests cover exclusion/incomplete data, versioned confirmations, changed-source invalidation, protected open events, positive isolated source-confirmed opening and UI controls/sign-out. Test helper now accurately supports collection reads. New isolated emulator verified concurrent confirmation conflict and stale-price blocking. Local read-only counts/access checks passed. Owner visual review pending.
+
+### D81 owner visibility feedback — 5 December 2026
+
+Owner supplied the readiness screen (zero ready, local Alex/Admin excluded, malformed other-uid rejected). Confirmed this was expected and owner approved proceeding. This verifies visibility of pending/ineligible explanations, not confirmation of real participants.
+
+## D82 — Persistent preseason 2027 driver setup
+
+**5 December 2026:** Drivers & pricing now saves the existing form/list to local emulator seasons/2027/drivers instead of browser-only drafts when backend=emulator. Default visual-only mode retains its browser draft unchanged. Keep 2026 low/high/average cue as reference; never autofill price or carry playing state. Supports pending drivers with price null/categories incomplete, explicit first/surname, optional price, eligibility, active status and confirmation. Confirmed requires identity names, price>=10p and eligibility; event confirmation/open remains separate. New records have zero points/selections, no tiers/EP and stable generated IDs.
+
+Server Admin-only save with revision conflicts, duplicate-name/identity-key protection and immutable per-driver revision history. Rename retains ID and old identity keys. Preseason source editing restricted to draft season, with competitive-history/open/locked-event protections. No hard delete; inactive/pending status retained in history. Editing a source can stale existing event confirmations, requiring review; ready event view refreshes on local saved-driver event without manual reload. No owner drivers added by tools.
+
+Browser-only drafts not auto-imported; existing local-storage data preserved. Connected form clearly identifies local 2027 season persistence. Source setup is not event pricing/engine override after launch, actual driver confirmation/pricing on owner's behalf, real-player enrolment, production backend or deployment.
+
+Validation: 236 passing / six pending. UI verifies reference cue, unpriced pending save, fresh page reload, save notification and sign-out clearing. Service tests cover confirmation requirements, stable identity/history, readiness linkage, duplicates/stale/access/client competitive-field rejection and used-driver protection. Fresh isolated emulator verifies concurrent same-name creation once, edit/reload and confirmation readiness. Local GET/asset/player denial passed; owner list remains empty/editable. Owner review pending.
+
+### D82 owner verification — pending driver persistence
+
+**5 December 2026:** owner added Test Driver3, saw “2027 price: Not set · pending · active · revision 1” and confirmed it remains after reload. Mark pending/unpriced driver create/reload owner-verified. This record remains pending and is not evidence of a confirmed real-grid participant. Do not delete or alter it automatically; confirmation/pricing, edits and event enrolment are separate tests.
+
+## D83 — Existing-account 2027 player enrolment administration
+
+**5 December 2026:** owner approved player enrolment work. Players & teams → Profiles, teams and season membership now looks up an existing Auth account by exact email (or stable UID for editing), then saves pending/confirmed active season participation. Lookup does not create accounts, write membership or send email. Admin can choose season display name; no client budget/points/team/SLD controls. New season membership starts from agreed season/config values (£10/zero Boost currently), zero points/selections, no SLD/team. Existing valid 2027 playing values are preserved; inconsistent/partial records are not overwritten/reset.
+
+Server verifies account existence/disabled state, shared local-example policy, season draft status, revision CAS and source identity. Rejects local examples, unknown/disabled accounts, competitive-field injection and edits to players with competitive history or open/locked event membership. Immutable per-revision player history. Confirmation feeds current event candidate readiness; event list confirmation/open remains separate. Event opening now records enrolled player IDs so later source edits can detect use. Local source-change notification refreshes clean event-readiness view without page reload.
+
+Known local Alex/Admin excluded. Malformed other-uid remains uneditable/ineligible; no cleanup or placeholder account created. Source emails remain in Auth/lookup response, not new season records. Existing real-account reuse will need the production adapter; current API still strictly local emulators. No registration/invitation, teams assignment, post-launch late-enrolment exception or real submission backend supplied here.
+
+Validation: 241 passing / six pending. Tests cover exact account lookup, pending save/reload/confirmation, zeroed new state, unchanged existing budget, event readiness, stale/access/test/disabled/missing/inconsistent/used-player protections, and UI role clearing. Fresh isolated Auth/Firestore project verified concurrent enrolment once, confirmation and readiness without email. Owner project verified Alex lookup excluded and ordinary player denied read/write access; no owner account/profile/enrolment changed. Owner visual review pending.
+
+### D83 owner verification — local account exclusion
+
+**5 December 2026:** owner looked up Alex Local Test (alex@example.test), saw the explicit local-test exclusion and existing revision0 season record, then approved the result. Mark account lookup/exclusion display owner-verified. No real-player enrolment save/confirmation or registration was reported tested; keep those scopes separate. Preserve existing test account and selections.

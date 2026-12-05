@@ -11,9 +11,9 @@
   if(serverTime===null)return;
   const now=serverTime+performance.now()-receivedAt,event=nextCutoff(events,now);
   if(!event){time.textContent='No cutoff scheduled';venue.textContent='';link.removeAttribute('title');return;}
-  time.textContent=duration(Date.parse(event.submissionCutoffAt)-now);venue.textContent=event.name;
+  label.textContent=event.submissionCutoffStatus==='provisional'?'PROVISIONAL SELECTION CUTOFF':'NEXT SELECTION CUTOFF';time.textContent=duration(Date.parse(event.submissionCutoffAt)-now);venue.textContent=event.name;
   const deadline=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}).format(new Date(event.submissionCutoffAt));
-  link.title=`${event.name}: ${deadline} UK time`;link.setAttribute('aria-label',`Next selection cutoff, ${event.name}, ${deadline} UK time. ${time.textContent} remaining. View calendar.`);
+  link.title=`${event.submissionCutoffStatus==='provisional'?'Provisional · ':''}${event.name}: ${deadline} UK time`;link.setAttribute('aria-label',`${event.submissionCutoffStatus==='provisional'?'Provisional':'Next'} selection cutoff, ${event.name}, ${deadline} UK time. ${time.textContent} remaining. View calendar.`);
  }
  async function sync(){const current=++revision;try{
   const [configResponse,clockResponse]=await Promise.all([fetch('../data/seasons/2027.json',{cache:'no-store'}),fetch('/api/2027/clock',{cache:'no-store'})]);

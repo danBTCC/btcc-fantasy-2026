@@ -1,0 +1,3 @@
+const {fixture}=require('./2027-engine-db');
+function setup(){const f=fixture();f.records.set('seasons/2027',{status:'draft',startingValues:{playerBudgetPence:1000,playerBoostPence:0}});const users=[{uid:'player-a',email:'player@example.com',displayName:'Returning Player',disabled:false},{uid:'example-returning-player',email:'alex@example.test',displayName:'Alex Local Test',disabled:false},{uid:'disabled-a',email:'disabled@example.com',displayName:'Disabled',disabled:true}];const find=(field,value)=>{const u=users.find(u=>u[field]===value);if(!u){const e=new Error('Not found');e.code='auth/user-not-found';throw e;}return {...u};};return {...f,auth:{getUser:async id=>find('uid',id),getUserByEmail:async email=>find('email',email)}};}
+module.exports={setup};

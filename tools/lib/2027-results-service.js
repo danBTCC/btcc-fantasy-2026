@@ -1,10 +1,10 @@
 const {isDeepStrictEqual}=require('node:util');
 const fixture=require('../../season-2027/results-draft-fixture').create(require('../../season-2027/results-data'));
 function fail(status,message){const error=new Error(message);error.status=status;throw error;}
-function validate(draft){
+function validate(draft,expectedFixture=fixture){
  if(!draft||typeof draft!=='object')fail(400,'A results draft is required.');
- const expectedKeys=Object.keys(fixture).sort();if(!isDeepStrictEqual(Object.keys(draft).sort(),expectedKeys))fail(400,'Unexpected draft fields.');
- const {drivers,sources,...fixed}=draft,{drivers:original,sources:unused,...fixedOriginal}=fixture;
+ const expectedKeys=Object.keys(expectedFixture).sort();if(!isDeepStrictEqual(Object.keys(draft).sort(),expectedKeys))fail(400,'Unexpected draft fields.');
+ const {drivers,sources,...fixed}=draft,{drivers:original,sources:unused,...fixedOriginal}=expectedFixture;
  if(!isDeepStrictEqual(fixed,fixedOriginal))fail(400,'Frozen fields, roster or player selections cannot be changed in results entry.');
  if(!Array.isArray(sources)||sources.length!==4||sources.some(source=>typeof source!=='string'||source.length>2048||source&&!/^https?:\/\//i.test(source)))fail(400,'Use an HTTP/HTTPS source link or leave it blank.');
  if(!Array.isArray(drivers)||drivers.length!==original.length)fail(400,'Driver roster does not match.');
@@ -15,11 +15,12 @@ function validate(draft){
    const keys=index===0?['fastestLapCategories','finish','status']:['fastestLapCategories','finish','start','status'];
    if(!result||!isDeepStrictEqual(Object.keys(result).sort(),keys.sort()))fail(400,'Unexpected result fields.');
    if(!['FINISHED','NC','DNS','DNF','DSQ'].includes(result.status))fail(400,'Invalid session status.');
-   for(const key of index===0?['finish']:['finish','start'])if(result[key]!==null&&(!Number.isInteger(result[key])||result[key]<1||result[key]>fixture.frozenGridSize))fail(400,'Positions must be blank or valid whole-number grid positions.');
+   for(const key of index===0?['finish']:['finish','start'])if(result[key]!==null&&(!Number.isInteger(result[key])||result[key]<1||result[key]>expectedFixture.frozenGridSize))fail(400,'Positions must be blank or valid whole-number grid positions.');
    const awards=result.fastestLapCategories;if(!Array.isArray(awards)||awards.length>2||new Set(awards).size!==awards.length||awards.some(c=>!identity.categories.includes(c)))fail(400,'Invalid Fastest Lap category awards.');
   }
  }
- // Drafts may be incomplete or have temporary duplicate positions while editing.
+ // Incomplete drafts are allowed, conflicting classifications/awards are not.
+ const issues=require('../../season-2027/result-entry-checks').conflicts(draft);if(issues.length)fail(400,issues.join(' '));
  return draft;
 }
 function createResultsService({db,now=()=>Date.now()}){

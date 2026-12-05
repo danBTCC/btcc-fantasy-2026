@@ -1,5 +1,6 @@
 (function(){
  'use strict';
+ if(new URLSearchParams(location.search).get('backend')==='emulator')return;
  const $=id=>document.getElementById(id),data=window.BTCC2026DriverValues||[],key='btcc:2027:driver-grid-reference:v1';
  const normal=name=>name.trim().toLowerCase().replace(/[’']/g,'').replace(/[-\s]+/g,' '),find=name=>data.find(row=>normal(row.name)===normal(name));
  const money=pence=>`£${(pence/100).toFixed(2)}`,make=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el;};

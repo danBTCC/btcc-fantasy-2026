@@ -131,3 +131,37 @@ npx firebase emulators:start --config firebase.2027-emulators.json --only auth,f
 ```
 
 Do not start another instance on occupied ports or import into production. Resume work with the connected Standings page; Admin and published Results/Paddock journeys have now been checked by the owner.
+
+## Connected Standings — 20 November 2026
+
+Open <http://127.0.0.1:2028/season-2027/standings.html?backend=emulator>. It uses the same authenticated published snapshot feed as Results. Choose a championship or fictional player; category changes/search do not trigger additional requests. The current publication contains one fictional Thruxton event, so this view truthfully shows **event tables**, not cumulative season standings. Actual Donington player points remain separate.
+
+Results has a link to the selected published event table, and Paddock's published card links to tables too. Return links preserve championship/example player. Rank ties share places; gaps reference the whole field even when filtered; find-row clears search and focuses the selected example player. No previous-event movement is invented.
+
+The existing focus/pageshow/visibility/poll feed refreshes changed revisions and preserves filters. Unchanged revisions avoid rebuilding rows, preserving focus. Signed-out/unpublished/error states never fall back to old fixture standings. Multi-event season accumulation, actual-account linkage and team standings are future slices.
+
+## Download checking pack — 20 November 2026
+
+In connected Admin step 3, **save your draft**, then choose **Download checking pack** next to Save/Reload. Upload the resulting JSON here with matching official classification and grid PDFs for an independent comparison. Its revision/fingerprint identify the exact checked inputs; save corrections and export a new pack after edits. The button is disabled while unsaved edits exist. A concurrent saved revision change requires reload before export.
+
+The Admin-only read endpoint `/api/2027/admin/checking-pack?revision=N` reads only the saved draft and never writes it. Packs include raw relevant entered results/identity/category/grid/FL/source evidence, derived FF, saved revision/time and calculation/content fingerprints. They omit account/player entries, tokens and publisher/actor identities. Download is not a completed check, owner approval, publication or engine run; verification remains not_checked.
+
+Current exports contain the explicitly fictional 2027 Thruxton fixture, with official round/date and real car/alias fields unconfigured. They cannot validate the actual 2026 Round 28 PDF pair as a matching event. The PDF format review remains separate evidence for designing the future real-event comparison. PDF upload/extraction inside Admin and importing/binding a comparison report are not implemented in this slice.
+
+## Results-entry conflict checks — 21 November 2026
+
+Duplicate classified finishes and repeated active FL awards per category now block **Save results draft** in both browser and server. Missing fields can still be saved as unfinished work. Commit an occupied finish to receive a deliberate swap confirmation; cancel to restore the old value. Category FL selection identifies/rejects a second winner until the existing award is cleared. DNS/DSQ changes clear that driver's FL awards.
+
+This supersedes the earlier draft-saving allowance for temporary duplicates. Previously saved deliberate-error drafts are shown as entered with a conflict list, not silently repaired; correct them before saving again. Their existing saved revision can still be exported for checking. These guards catch structural conflicts, while the PDF check remains necessary for plausible but wrong positions/statuses/awards.
+
+## Latest private checkpoint — 5 December 2026
+
+Auth and Firestore emulator export completed at `backups/private/2027-local-emulators-2026-12-05-checkpoint`. This is the latest local restore point, preserving owner-created Test Driver3, event preparation, local entries, frozen snapshots and saved result/engine history. It remains Git-ignored and is not a production backup. Earlier checkpoints remain untouched.
+
+If the emulators have stopped, use:
+
+```sh
+npx firebase emulators:start --config firebase.2027-emulators.json --only auth,firestore --project demo-btcc-2027 --import backups/private/2027-local-emulators-2026-12-05-checkpoint
+```
+
+Then start the local preview with the explicit loopback environment variables documented above. Do not use `--refresh-entry-fixture` during routine resume. Test account credentials are unchanged. Existing real calendar times remain provisional; new preseason driver/player APIs write only local 2027 source data, while real entry opening stays gated.
