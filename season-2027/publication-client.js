@@ -3,7 +3,7 @@
  window.BTCCPublishedFeed={start(onState){
   let session=null,generation=0,ready=false,inFlight=-1,closed=false;
   async function refresh(){if(!ready||closed||inFlight===generation)return;const current=generation;inFlight=current;
-   try{const token=await session.getIdToken(),response=await fetch('/api/2027/published-results',{headers:{Authorization:`Bearer ${token}`}}),value=await response.json();if(closed||current!==generation)return;if(!response.ok)throw Error(value.error||'Published results could not load.');onState({status:value.publication?'ready':'empty',publication:value.publication});}
+   try{const token=await session.getIdToken(),response=await fetch('/api/2027/published-results'+(new URLSearchParams(location.search).get('event')?'?event='+encodeURIComponent(new URLSearchParams(location.search).get('event')):''),{headers:{Authorization:`Bearer ${token}`}}),value=await response.json();if(closed||current!==generation)return;if(!response.ok)throw Error(value.error||'Published results could not load.');onState({status:value.publication?'ready':'empty',publication:value.publication});}
    catch(error){if(!closed&&current===generation)onState({status:'error',message:error.message,publication:null});}
    finally{if(inFlight===current)inFlight=-1;}
   }

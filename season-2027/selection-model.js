@@ -32,6 +32,7 @@
     const remainingPence = demo.budgetPence - spentPence;
     const counts = Object.fromEntries(Object.keys(tierLimits).map(tier => [tier, drivers.filter(driver => driver.tier === tier).length]));
     const errors = [];
+    if (demo.sldRequired && demo.sldDriverId && !ids.includes(demo.sldDriverId)) errors.push('Include your permanent SLD in the team.');
     if (demo.eventOne && demo.sldDriverId && !ids.includes(demo.sldDriverId)) errors.push('Include your chosen Event 1 SLD in your team, or clear the SLD choice.');
     if (drivers.length < demo.minimumDrivers || drivers.length > demo.maximumDrivers) errors.push('Choose 3–6 drivers.');
     for (const [tier, limit] of Object.entries(demo.tierLimits)) {

@@ -165,3 +165,35 @@ npx firebase emulators:start --config firebase.2027-emulators.json --only auth,f
 ```
 
 Then start the local preview with the explicit loopback environment variables documented above. Do not use `--refresh-entry-fixture` during routine resume. Test account credentials are unchanged. Existing real calendar times remain provisional; new preseason driver/player APIs write only local 2027 source data, while real entry opening stays gated.
+
+## Calendar cutoff worker — 6 December 2026
+
+Entry-enabled local preview now checks due prepared calendar events at startup and every15seconds. It only captures versioned opened calendar event contexts; the existing local Event1 entry example and fictional rehearsals are ignored. Exact deadline blocks entry saves even before the snapshot write. Stopping the preview stops the local worker; restarting catches due unchanged sealed contexts. This is local emulator automation only, not a Netlify/Firebase production scheduled deployment. Inspect Step2 Calendar event cutoff record for admin status/retry; do not force source dates or enable real readiness flags just to test it. Full tests use isolated emulator projects.
+
+### Calendar engine review owner test (6 December)
+
+The next review/save/reload test is preloaded in a separate fictional emulator project on port2029, with its own Auth9101. Sign in there with admin@example.test / Example2027!, then use Admin → Race weekend → Step4 Calendar event engine review. Main preview2028 and its existing Alex/Admin data are unchanged. See [calendar engine testing](2027-calendar-engine-testing.md) for the expected153 points, exact steps, scope and restart details. Calendar engine application is the following build stage, not part of saving a review.
+
+### Latest private checkpoints — 6 December 2026
+
+Main Auth/Firestore: `backups/private/2027-local-emulators-2026-12-06-checkpoint` supersedes5December for the main demo. Native export presence and checksum manifest checked; main export not separately restored tonight. Retain older exports. Restore into the intended local demo only:
+
+```sh
+npx firebase emulators:start --config firebase.2027-emulators.json --only auth,firestore --project demo-btcc-2027 --import backups/private/2027-local-emulators-2026-12-06-checkpoint
+```
+
+Separate owner-review project: `backups/private/2027-review-emulators-2026-12-06-checkpoint` contains native Auth/Firestore exports plus `portable-firestore/documents.jsonl` and complete typed manifest. All18 review Firestore documents restored/read back in a fresh empty demo namespace; original review data unchanged. It preserves the applied153-point/£10.22 checkpoint and owner's confirmed saved Event2 preparation draft. Checkpoint-integrity.json stores file checksums. This backup is private/Git-ignored.
+
+Restart separate Auth on9101 with its own project/config/import (not the main9099 identity namespace):
+
+```sh
+npx firebase emulators:start --config firebase.2027-review-emulators.json --only auth --project demo-btcc-2027-review-g0ogtj --import backups/private/2027-review-emulators-2026-12-06-checkpoint
+```
+
+Review Firestore shares8085 but uses a separate project namespace. Importing Auth alone does not restore that namespace. If the review namespace is empty after a Firestore restart, the existing portable verifier can restore/read it; it refuses nonempty namespaces:
+
+```sh
+FIRESTORE_EMULATOR_HOST=127.0.0.1:8085 node tools/backup-firestore.js --mode verify-local --project demo-btcc-2027-review-g0ogtj --input backups/private/2027-review-emulators-2026-12-06-checkpoint/portable-firestore
+```
+
+Do not run fixture refreshes or overwrite an existing namespace. If it already contains data, inspect/preserve it instead of clearing it. Keep both demo backups separate from the original verified2026 production backup. Source files/Git history are synchronized separately; private local database exports are not uploaded to GitHub.

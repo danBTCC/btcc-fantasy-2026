@@ -5,7 +5,7 @@ describe('Account-connected Paddock states',()=>{
  async function load({entry=null,locked=false,open=true,error=null,serverNow='2027-04-10T12:00:00Z'}={}){
  dom=new JSDOM(fs.readFileSync('season-2027/index.html','utf8'),{url:'http://localhost/season-2027/index.html?backend=emulator#home',runScripts:'outside-only'});const w=dom.window;let listener;
  const session={subscribe(fn){listener=fn;queueMicrotask(()=>fn({status:'ready',user:{uid:'p',name:'Local Alex'},player:{displayName:'Local Alex',points:{overall:0}}}));return()=>{};},async getIdToken(){return 'test-token';}};
- w.BTCC2027Connection=Promise.resolve({session});w.fetch=async(url,options)=>{assert.equal(url,'/api/2027/event1-entry');assert.equal(options.headers.Authorization,'Bearer test-token');return {ok:!error,json:async()=>error?{error}:{entry,locked,open,serverNow,event:{name:'Donington Park',submissionCutoffAt:'2027-04-10T13:00:00Z'},context:eventOne().demo}};};
+ w.BTCC2027Connection=Promise.resolve({session});w.fetch=async(url,options)=>{assert.equal(url,'/api/2027/current-entry');assert.equal(options.headers.Authorization,'Bearer test-token');return {ok:!error,json:async()=>error?{error}:{entry,locked,open,serverNow,event:{name:'Donington Park',submissionCutoffAt:'2027-04-10T13:00:00Z'},context:eventOne().demo}};};
  w.eval(fs.readFileSync('season-2027/dashboard.js','utf8'));w.eval(fs.readFileSync('season-2027/dashboard-connected.js','utf8'));await new Promise(resolve=>setImmediate(resolve));return {w,d:w.document,emit:state=>listener(state)};
  }
  const entry={ids:['ash-sutton','tom-ingram','dan-cammish'],sldDriverId:'ash-sutton',spentPence:906,predictedPoints:180};

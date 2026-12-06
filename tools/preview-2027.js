@@ -29,6 +29,14 @@ const files = {
   '/season-2027/overall-scoring.js': ['season-2027/overall-scoring.js', 'text/javascript'],
   '/season-2027/results-draft-fixture.js': ['season-2027/results-draft-fixture.js', 'text/javascript'],
   '/season-2027/result-entry-checks.js': ['season-2027/result-entry-checks.js', 'text/javascript'],
+  '/season-2027/season-standings.js': ['season-2027/season-standings.js', 'text/javascript'],
+  '/season-2027/season-status-client.js': ['season-2027/season-status-client.js', 'text/javascript'],
+  '/season-2027/paddock-season.js': ['season-2027/paddock-season.js', 'text/javascript'],
+  '/season-2027/calendar-next-event-admin.js': ['season-2027/calendar-next-event-admin.js', 'text/javascript'],
+  '/season-2027/calendar-apply-admin.js': ['season-2027/calendar-apply-admin.js', 'text/javascript'],
+  '/season-2027/calendar-engine-admin.js': ['season-2027/calendar-engine-admin.js', 'text/javascript'],
+  '/season-2027/calendar-results-admin.js': ['season-2027/calendar-results-admin.js', 'text/javascript'],
+  '/season-2027/calendar-cutoff-admin.js': ['season-2027/calendar-cutoff-admin.js', 'text/javascript'],
   '/season-2027/season-players-admin.js': ['season-2027/season-players-admin.js', 'text/javascript'],
   '/season-2027/season-drivers-admin.js': ['season-2027/season-drivers-admin.js', 'text/javascript'],
   '/season-2027/event-preparation.js': ['season-2027/event-preparation.js', 'text/javascript'],
@@ -90,16 +98,17 @@ const files = {
   '/data/seasons/2027.json': ['data/seasons/2027.json', 'application/json'],
   '/favicon.svg': ['favicon.svg', 'image/svg+xml'],
 };
+const localProject=require('./lib/2027-local-project').localProject(),testProject=localProject!=='demo-btcc-2027';
 const entryHandler=process.env.BTCC_2027_ENTRY_API==='1'?require('./lib/2027-entry-service').createLocalHandler():null;
 const port = Number(process.env.BTCC_PREVIEW_PORT || 2027);
 if (!Number.isInteger(port) || port < 1024 || port > 65535) throw new Error('Invalid preview port');
 http.createServer((req, res) => {
   const pathname = new URL(req.url, 'http://localhost').pathname;
   if(pathname==='/api/2027/clock'&&req.method==='GET'){if(entryHandler){entryHandler(req,res);return;}res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({serverNow:new Date().toISOString()}));return;}
-  if(pathname==='/api/2027/event1-entry'||pathname==='/api/2027/admin/results-draft'||pathname==='/api/2027/admin/publication'||pathname==='/api/2027/published-results'||pathname==='/api/2027/admin/checking-pack'||pathname==='/api/2027/admin/next-event'||pathname==='/api/2027/admin/engine-runs'||pathname==='/api/2027/admin/recovery'||pathname==='/api/2027/admin/cutoff-snapshot'||pathname==='/api/2027/admin/frozen-calculation'||pathname==='/api/2027/admin/frozen-results'||pathname==='/api/2027/admin/event-preparation'||pathname==='/api/2027/admin/event-participants'||pathname==='/api/2027/admin/season-drivers'||pathname==='/api/2027/admin/season-players'){if(entryHandler){entryHandler(req,res);return;}res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Local account entry service is not running.'}));return;}
+  if(pathname==='/api/2027/event1-entry'||pathname==='/api/2027/current-entry'||pathname==='/api/2027/season-status'||pathname==='/api/2027/season-standings'||pathname==='/api/2027/prepared-entry'||pathname==='/api/2027/admin/calendar-cutoff'||pathname==='/api/2027/admin/calendar-engine'||pathname==='/api/2027/admin/calendar-next-event'||pathname==='/api/2027/admin/calendar-results'||pathname==='/api/2027/admin/results-draft'||pathname==='/api/2027/admin/publication'||pathname==='/api/2027/published-results'||pathname==='/api/2027/admin/checking-pack'||pathname==='/api/2027/admin/next-event'||pathname==='/api/2027/admin/engine-runs'||pathname==='/api/2027/admin/recovery'||pathname==='/api/2027/admin/cutoff-snapshot'||pathname==='/api/2027/admin/frozen-calculation'||pathname==='/api/2027/admin/frozen-results'||pathname==='/api/2027/admin/event-preparation'||pathname==='/api/2027/admin/event-participants'||pathname==='/api/2027/admin/season-drivers'||pathname==='/api/2027/admin/season-players'){if(entryHandler){entryHandler(req,res);return;}res.writeHead(503,{'Content-Type':'application/json'});res.end(JSON.stringify({error:'Local account entry service is not running.'}));return;}
   if (pathname === '/') { res.writeHead(302, { Location: '/season-2027/index.html' }); res.end(); return; }
   const entry = files[pathname];
   if (!entry || !['GET', 'HEAD'].includes(req.method)) { res.writeHead(404); res.end('Not found'); return; }
   res.writeHead(200, { 'Content-Type': entry[1].startsWith('image/') ? entry[1] : `${entry[1]}; charset=utf-8`, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
-  if (req.method === 'HEAD') res.end(); else fs.createReadStream(path.join(__dirname, '..', entry[0])).pipe(res);
+  if (req.method === 'HEAD') res.end(); else if(testProject&&(pathname==='/season-2027/firebase-runtime.js'||entry[1]==='text/html')){let source=fs.readFileSync(path.join(__dirname,'..',entry[0]),'utf8');if(pathname==='/season-2027/firebase-runtime.js')source=require('./lib/2027-local-project').runtimeSource(source,localProject);else source=source.replace(/<body([^>]*)>/,match=>match+require('./lib/2027-local-project').testBanner(localProject));res.end(source);}else fs.createReadStream(path.join(__dirname, '..', entry[0])).pipe(res);
 }).listen(port, '127.0.0.1', () => console.log(`2027 player preview: http://127.0.0.1:${port}/season-2027/index.html`));
